@@ -21,6 +21,8 @@
 
 訂單表只記門市**編號**，王經理卻想看門市**名稱**。在 Excel 你會用 `XLOOKUP`，在 SQL 就是 `JOIN`：**用共同的欄位，把兩張表左右拼起來。**
 
+![JOIN 就是 SQL 版的 XLOOKUP](./images/join_xlookup.svg)
+
 本課先用一個超小的例子看懂差別，再做真題。
 
 ## 1. 準備範例：菜單與本月促銷
@@ -46,6 +48,8 @@ INSERT INTO promo_items VALUES
 ```
 
 兩張表的關係：
+
+![菜單和本月促銷的重疊關係](./images/join_sample_venn.svg)
 
 | 只在菜單（左） | 兩邊都有 | 只在促銷（右） |
 |:---:|:---:|:---:|
