@@ -54,6 +54,8 @@ ORDER BY conrelid::regclass::TEXT, confrelid::regclass::TEXT;
 
 **只有 `order_items` 會跟著 `orders` 一起刪**，其他都受保護。這段語法不用背，需要時回來複製即可。
 
+![cafe_shop 的刪除規則地圖](./images/delete_rules_map.svg)
+
 DBeaver 也看得到：雙擊資料表 → **Properties** → **Foreign Keys**。
 
 ## 2. 實測 CASCADE：刪訂單，明細跟著走
