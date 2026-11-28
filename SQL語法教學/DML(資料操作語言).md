@@ -13,6 +13,8 @@ DDL 蓋好倉庫，**DML 負責每天的進出貨**。四個動作對應 Excel �
 | `UPDATE` | 修改 | 改儲存格 | 商品調價 |
 | `DELETE` | 刪除 | 刪掉整列 | 商品下架 |
 
+![INSERT、SELECT、UPDATE、DELETE 四個動作](./images/dml_crud.svg)
+
 > [!NOTE]
 > 有些書把 `SELECT` 單獨歸類為 DQL（資料查詢語言）。名字不重要，會用才重要。
 

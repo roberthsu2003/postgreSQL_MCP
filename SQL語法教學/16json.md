@@ -50,6 +50,8 @@ INSERT INTO coffee_orders (item_name, base_price, customization) VALUES
 | `->` | JSON（文字會帶雙引號） | 一個箭頭，還是 JSON |
 | `->>` | 純文字 | 兩個箭頭，取到底 |
 
+![JSONB 的 -> 與 ->> 取值差異](./images/jsonb_arrows.svg)
+
 ```sql
 SELECT
     item_name,

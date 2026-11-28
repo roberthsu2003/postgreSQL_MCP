@@ -174,6 +174,8 @@ ORDER BY m.item_id;
 
 ## 一張表記住五種 JOIN
 
+![五種 JOIN 各留下什麼](./images/join_types.svg)
+
 | JOIN | 保留什麼 | 白話 | 常見用途 |
 |---|---|---|---|
 | `INNER` | 兩邊都有的 | 配對成功才留 | 訂單配門市名稱 |
@@ -186,15 +188,7 @@ ORDER BY m.item_id;
 
 切換到 `cafe_shop`。看一下這些表怎麼連：
 
-```mermaid
-flowchart LR
-    stores -->|store_id| orders
-    customers -->|customer_id| orders
-    staff -->|staff_id| orders
-    orders -->|order_id| order_items
-    products -->|product_id| order_items
-    categories -->|category_id| products
-```
+![cafe_shop 七張表與關係](./images/cafe_shop_er.svg)
 
 **訂單配上門市名稱**（兩張表）
 

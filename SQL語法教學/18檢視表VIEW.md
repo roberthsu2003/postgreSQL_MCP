@@ -10,13 +10,7 @@
 
 在 Excel 裡，你會把整理好的報表存成一張工作表。在資料庫裡，對應的做法就是 **VIEW（檢視表）**：
 
-```mermaid
-flowchart LR
-    A["一大段 JOIN 查詢"] -->|"CREATE VIEW<br>取一個名字"| B["v_order_details"]
-    B --> C["王經理：SELECT * FROM v_order_details"]
-    B --> D["AI（MCP）：只看得到這張"]
-    B --> E["第 5 章的 App：直接讀這張"]
-```
+![VIEW：把一大段查詢存成一張虛擬表](./images/view_concept.svg)
 
 > [!NOTE]
 > **VIEW 只存「查詢語句」，不存資料。** 每次查 VIEW，資料庫都會重新跑一次裡面的 SELECT，所以結果永遠是最新的。
@@ -227,6 +221,8 @@ ORDER BY table_name;
 
 第 3 章我們讓 AI 透過 MCP 直接查資料庫。但 `customers` 有會員電話、`staff` 有薪水，**你真的想讓 AI 看到全部嗎？**
 
+![用 VIEW 藏起敏感欄位，再交給 AI](./images/view_mask_for_ai.svg)
+
 VIEW 可以只露出需要的欄位，甚至遮掉一部分：
 
 ```sql
@@ -322,6 +318,8 @@ postgresql://mcp_reader:change_me_123@localhost:5432/cafe_shop
 ## 6. 物化檢視表 MATERIALIZED VIEW：把結果先算好存起來
 
 一般 VIEW 每次都重新查，資料很多時就會慢。**物化檢視表（MATERIALIZED VIEW）** 會把結果真的存起來，像一張快照。
+
+![一般 VIEW 與物化檢視表的比較](./images/view_vs_matview.svg)
 
 切換到[進階-10](./17索引與效能.md)建立的 `cafe_perf`（5 萬筆訂單），先看直接算「各門市每月營業額」要多久：
 

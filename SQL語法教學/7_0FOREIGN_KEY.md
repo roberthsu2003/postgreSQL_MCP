@@ -33,19 +33,7 @@ Excel 訂單表裡寫著「門市：台北忠孝店」，可是公司根本沒�
 
 **外來鍵（Foreign Key）的工作**：訂單要填門市編號時，先去門市表核對，查無此店就不准寫入。
 
-```mermaid
-erDiagram
-    fk_stores |o--o{ fk_staff : "員工可暫未分派門市"
-    fk_stores {
-        int store_id PK "主鍵"
-        varchar name
-    }
-    fk_staff {
-        int staff_id PK "主鍵"
-        varchar name
-        int store_id FK "外來鍵，指向 fk_stores"
-    }
-```
+![外來鍵：子表的編號一定要在父表找得到](./images/fk_parent_child.svg)
 
 | 名詞 | 白話 | 例子 |
 |---|---|---|
@@ -148,6 +136,8 @@ ROLLBACK;
 | `SET NULL` | 外來鍵變成空值，資料留著 | 部門裁撤，員工先變無部門 | 部門與員工、會員與歷史訂單 |
 | `CASCADE` | **一起刪掉** | 刪除訂單，明細一起刪除 | 訂單與訂單明細 |
 | `SET DEFAULT` | 外來鍵改成預設值，預設值仍須符合限制 | 改掛到預設部門 | 有「待分派」部門的情境 |
+
+![父資料被刪時，子資料會怎樣](./images/on_delete_rules.svg)
 
 本課未設定延後檢查，所以 `NO ACTION` 與 `RESTRICT` 在這些例子都會擋下刪除。進階差異是：`NO ACTION` 配合可延後的限制時能延後檢查，`RESTRICT` 的刪除檢查不能延後。參考 [PostgreSQL 外來鍵說明](https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-FK)。
 

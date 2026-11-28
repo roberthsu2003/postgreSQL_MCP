@@ -20,6 +20,8 @@
 | `DROP` | 整個拆掉（結構和資料都沒了） | 刪掉整張門市表 |
 | `TRUNCATE` | 清空貨架，貨架還在（結構留著） | 留下門市表，清掉所有門市 |
 
+![CREATE、ALTER、DROP、TRUNCATE 對資料表的影響](./images/ddl_commands.svg)
+
 > [!WARNING]
 > `DROP` 和 `TRUNCATE` 不會問你「確定嗎？」。按下去就執行了，所以這兩個指令永遠先確認連線的是不是練習用資料庫。
 
@@ -29,10 +31,7 @@
 
 ## 本段路線
 
-```mermaid
-flowchart LR
-    A["DDL-1<br>建資料庫"] --> B["DDL-2<br>選型別"] --> C["DDL-3<br>建資料表"] --> D["DDL-4<br>匯入 CSV"] --> E["DDL-5<br>限制條件"]
-```
+![DDL 路線：建資料庫、選型別、建資料表、匯入 CSV、限制條件](./images/ddl_path.svg)
 
 > [!NOTE]
 > **本課程 AI 的角色是助教，不是代工**：MCP 一律設為唯讀（`--access-mode=restricted`），AI 只能看結構、給建議。每一句 SQL 都由你親手貼進 DBeaver 執行，這樣才學得起來。

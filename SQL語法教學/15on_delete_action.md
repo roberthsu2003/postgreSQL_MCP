@@ -147,14 +147,7 @@ ROLLBACK;
 
 ## 5. 怎麼選？
 
-```mermaid
-flowchart TD
-    A{"子資料離開父資料<br>還有意義嗎？"}
-    A -->|"沒意義：明細離開訂單"| B["CASCADE"]
-    A -->|有意義| C{"父資料可以消失嗎？"}
-    C -->|"可以：會員註銷，訂單留著報稅"| D["SET NULL"]
-    C -->|"不行：有訂單的門市不能刪"| E["NO ACTION（預設）"]
-```
+![ON DELETE 該選哪一個](./images/on_delete_decision.svg)
 
 ## ⚠️ 常見卡關
 

@@ -8,10 +8,7 @@
 
 幾百筆資料不可能手打。流程只有三步：**先建表 → 再匯入 → 一定要驗筆數**。
 
-```mermaid
-flowchart LR
-    A["1. 看 CSV 的欄位"] --> B["2. CREATE TABLE<br>欄位要對得上"] --> C["3. DBeaver<br>Import Data"] --> D["4. COUNT(*)<br>驗筆數"]
-```
+![匯入 CSV 的四個步驟](./images/csv_import_flow.svg)
 
 ## 第一關：22 筆天氣資料
 
