@@ -2,6 +2,21 @@
 
 > 💻 DBeaver（`cafe_db`、`cafe_shop`，練習第 4、5 題用 `expense_tracker`、`assets_inventory`）｜ 🎯 學完你會：INNER、LEFT、RIGHT、FULL、CROSS JOIN，以及何時用哪一種
 
+> [!TIP]
+> **📥 本章範例檔下載**（每次上課先確認這些資料庫都已準備好）
+>
+> | 檔案 | 放進哪個資料庫 | 用途 |
+> |---|---|---|
+> | [`cafe_shop.sql`](../範例資料庫/中文範例資料庫/cafe_shop.sql) | `cafe_shop` | 主要範例：暖光咖啡 7 張表 |
+> | [`expense_tracker.sql`](../範例資料庫/中文範例資料庫/expense_tracker.sql) | `expense_tracker` | 練習第 4、5 題 |
+> | [`assets_inventory.sql`](../範例資料庫/中文範例資料庫/assets_inventory.sql) | `assets_inventory` | 練習第 4、5 題 |
+>
+> 第 1～7 節的菜單小例子在 `cafe_db` 直接建表，不需要下載。
+>
+> **匯入方式**：在 DBeaver 先建立（或切換到）表格中的資料庫 → **File → Open File** 開啟 `.sql` → 工具列確認是該資料庫 → `Alt + X`（Mac：`Opt + X`）執行整份。**已經匯入過就不用重來**；資料改亂了，重新執行一次就恢復。
+>
+> 💾 **怎麼下載**：點檔名進入 GitHub 頁面，按右上角的 **Download raw file**（下載圖示）存檔。
+
 ## 🎬 情境
 
 訂單表只記門市**編號**，王經理卻想看門市**名稱**。在 Excel 你會用 `XLOOKUP`，在 SQL 就是 `JOIN`：**用共同的欄位，把兩張表左右拼起來。**

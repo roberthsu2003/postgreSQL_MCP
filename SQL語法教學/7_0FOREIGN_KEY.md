@@ -2,6 +2,22 @@
 
 > 💻 DBeaver（`cafe_db`，最後會用到其他範例庫）｜ 🎯 學完你會：建立外來鍵，並依情境選對刪除規則
 
+> [!TIP]
+> **📥 本章範例檔下載**（每次上課先確認這些資料庫都已準備好）
+>
+> | 檔案 | 放進哪個資料庫 | 用途 |
+> |---|---|---|
+> | [`7_0_foreign_key_setup.sql`](./範例資料/7_0_foreign_key_setup.sql) | `cafe_db` | 本課 10 張 `fk_` 練習表與資料（也可以親手建） |
+> | [`7_0_foreign_key_demo.sql`](./範例資料/7_0_foreign_key_demo.sql) | `cafe_db` | 完整實測腳本：一次觀察全部規則 |
+> | [`expense_tracker.sql`](../範例資料庫/中文範例資料庫/expense_tracker.sql) | `expense_tracker` | 會計報銷的例子 |
+> | [`assets_inventory.sql`](../範例資料庫/中文範例資料庫/assets_inventory.sql) | `assets_inventory` | 總務資產的例子 |
+>
+> `7_0_foreign_key_setup.sql` 要匯入 `cafe_db`，不是另建資料庫；詳細說明見下方「課前準備與範例下載」。
+>
+> **匯入方式**：在 DBeaver 先建立（或切換到）表格中的資料庫 → **File → Open File** 開啟 `.sql` → 工具列確認是該資料庫 → `Alt + X`（Mac：`Opt + X`）執行整份。**已經匯入過就不用重來**；資料改亂了，重新執行一次就恢復。
+>
+> 💾 **怎麼下載**：點檔名進入 GitHub 頁面，按右上角的 **Download raw file**（下載圖示）存檔。
+
 > 💡 從這一課開始會用到多張表。想先搞懂「為什麼要拆表」，可以先讀 [從 Excel 到關聯式資料庫](../範例資料庫/從Excel到關聯資料庫_正規化.md)，再回來。
 
 ## 📥 課前準備與範例下載

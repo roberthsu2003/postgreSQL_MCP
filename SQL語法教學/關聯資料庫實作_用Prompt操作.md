@@ -2,6 +2,21 @@
 
 > 💻 DBeaver 加上 AI 工具 ｜ 🎯 學完你會：寫出好的提問、抓出 AI 的錯誤，並完成第 4 章結業挑戰
 
+> [!TIP]
+> **📥 本章範例檔下載**（每次上課先確認這些資料庫都已準備好）
+>
+> | 檔案 | 放進哪個資料庫 | 用途 |
+> |---|---|---|
+> | [`cafe_shop.sql`](../範例資料庫/中文範例資料庫/cafe_shop.sql) | `cafe_shop` | 主要範例：暖光咖啡 7 張表 |
+> | [`expense_tracker.sql`](../範例資料庫/中文範例資料庫/expense_tracker.sql) | `expense_tracker` | 會計報銷的例子 |
+> | [`hr_attendance.sql`](../範例資料庫/中文範例資料庫/hr_attendance.sql) | `hr_attendance` | 人資差勤的例子 |
+> | [`assets_inventory.sql`](../範例資料庫/中文範例資料庫/assets_inventory.sql) | `assets_inventory` | 總務資產的例子 |
+> | [`shop.sql`](../範例資料庫/中文範例資料庫/shop.sql) | `practice` | 業務 RFM 分析（**勿匯入 `cafe_shop`，會覆蓋同名表**） |
+>
+> **匯入方式**：在 DBeaver 先建立（或切換到）表格中的資料庫 → **File → Open File** 開啟 `.sql` → 工具列確認是該資料庫 → `Alt + X`（Mac：`Opt + X`）執行整份。**已經匯入過就不用重來**；資料改亂了，重新執行一次就恢復。
+>
+> 💾 **怎麼下載**：點檔名進入 GitHub 頁面，按右上角的 **Download raw file**（下載圖示）存檔。
+
 ## 🎬 情境
 
 SQL 學完了，以後大可以叫 AI 寫。但 **AI 會寫錯，而且錯的 SQL 看起來跟對的一樣**。這一課就是要你當得了 AI 的主管。

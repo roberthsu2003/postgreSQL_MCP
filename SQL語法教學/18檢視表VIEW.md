@@ -2,6 +2,24 @@
 
 > 💻 DBeaver（`cafe_shop`，第 6 節用 `cafe_perf`，第 8 節用 `expense_tracker`、`assets_inventory`）｜ 📄 練習腳本：[`18檢視表VIEW.sql`](./18檢視表VIEW.sql) ｜ 🎯 學完你會：建立與修改 VIEW、用 VIEW 藏起敏感欄位再交給 AI，並分辨一般 VIEW 和物化檢視表
 
+> [!TIP]
+> **📥 本章範例檔下載**（每次上課先確認這些資料庫都已準備好）
+>
+> | 檔案 | 放進哪個資料庫 | 用途 |
+> |---|---|---|
+> | [`cafe_shop.sql`](../範例資料庫/中文範例資料庫/cafe_shop.sql) | `cafe_shop` | 主要範例：暖光咖啡 7 張表 |
+> | [`cafe_shop.sql`](../範例資料庫/中文範例資料庫/cafe_shop.sql) | `cafe_perf` | 第 6 節：同 [進階-10](./17索引與效能.md) 的 ① |
+> | [`generate_100k_orders.sql`](../範例資料庫/中文範例資料庫/generate_100k_orders.sql) | `cafe_perf` | 第 6 節：同進階-10 的 ② |
+> | [`expense_tracker.sql`](../範例資料庫/中文範例資料庫/expense_tracker.sql) | `expense_tracker` | 第 8 節 |
+> | [`assets_inventory.sql`](../範例資料庫/中文範例資料庫/assets_inventory.sql) | `assets_inventory` | 第 8 節 |
+> | [`18檢視表VIEW.sql`](./18檢視表VIEW.sql) | `cafe_shop` 等 | 本課練習腳本：開啟後用 `Ctrl/Cmd + Enter` 一句一句執行 |
+>
+> 上過進階-10 的同學，`cafe_perf` 已經有了，不用重做。
+>
+> **匯入方式**：在 DBeaver 先建立（或切換到）表格中的資料庫 → **File → Open File** 開啟 `.sql` → 工具列確認是該資料庫 → `Alt + X`（Mac：`Opt + X`）執行整份。**已經匯入過就不用重來**；資料改亂了，重新執行一次就恢復。
+>
+> 💾 **怎麼下載**：點檔名進入 GitHub 頁面，按右上角的 **Download raw file**（下載圖示）存檔。
+
 ## 🎬 情境
 
 王經理每週一都要看「訂單明細報表」：哪天、哪家店、誰買了什麼、花了多少。
