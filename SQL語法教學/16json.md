@@ -50,29 +50,124 @@ INSERT INTO coffee_orders (item_name, base_price, customization) VALUES
 
 ## 3. 取值：-> 和 ->>
 
-| 符號 | 回傳 | 記法 |
-|---|---|---|
-| `->` | JSON（文字會帶雙引號） | 一個箭頭，還是 JSON |
-| `->>` | 純文字 | 兩個箭頭，取到底 |
+先記住一句話：**`->` 拿出來的還是 JSON；`->>` 拿出來的是一般文字。**
+
+把 JSON 想成一個**分格便當盒**，每一格都貼了標籤（`sugar`、`ice`、`milk`…）：
+
+- `->'sugar'`（一個箭頭）：把 `sugar` 那一格**連盒子一起**拿出來。拿到的還是 JSON，所以會看到雙引號：`"半糖"`。
+- `->>'sugar'`（兩個箭頭）：把格子裡的菜**倒出來**，只剩內容本身，是一般文字：`半糖`。
+
+| 寫法 | 讀作 | 拿到什麼 | 資料型別 | 經典拿鐵的結果 |
+|---|---|---|---|---|
+| `customization->'sugar'` | 一個箭頭 | 還是 JSON（連盒子） | `jsonb` | `"半糖"`（有雙引號） |
+| `customization->>'sugar'` | 兩個箭頭 | 一般文字（倒出來） | `text` | `半糖`（沒有雙引號） |
 
 ![JSONB 的 -> 與 ->> 取值差異](./images/jsonb_arrows.svg)
+
+親眼看看差別，`pg_typeof()` 會告訴你拿到的是什麼型別：
 
 ```sql
 SELECT
     item_name,
-    customization->'sugar'  AS 一個箭頭,
-    customization->>'sugar' AS 兩個箭頭,
-    customization->>'milk'  AS 換奶
+    customization->'sugar'             AS 一個箭頭,
+    pg_typeof(customization->'sugar')  AS 一個箭頭的型別,
+    customization->>'sugar'            AS 兩個箭頭,
+    pg_typeof(customization->>'sugar') AS 兩個箭頭的型別
 FROM coffee_orders;
 ```
 
 **執行結果**
 
-| item_name | 一個箭頭 | 兩個箭頭 | 換奶 |
-|---|---|---|---|
-| 經典拿鐵 | 半糖 | 半糖 | 燕麥奶 |
-| 美式咖啡 | 無糖 | 無糖 | *NULL* |
-| 黑糖拿鐵 | 全糖 | 全糖 | *NULL* |
+| item_name | 一個箭頭 | 一個箭頭的型別 | 兩個箭頭 | 兩個箭頭的型別 |
+|---|---|---|---|---|
+| 經典拿鐵 | "半糖" | jsonb | 半糖 | text |
+| 美式咖啡 | "無糖" | jsonb | 無糖 | text |
+| 黑糖拿鐵 | "全糖" | jsonb | 全糖 | text |
+
+> [!TIP]
+> **看雙引號就知道**：結果有雙引號 `"…"`，代表它還是 JSON；沒有雙引號，才是一般文字。
+
+### 差別在哪裡會出問題？
+
+**情況 1：拿來比較，要用兩個箭頭 `->>`**
+
+「哪些訂單是半糖？」
+
+```sql
+-- ✅ 兩個箭頭：文字 = 文字
+SELECT item_name
+FROM coffee_orders
+WHERE customization->>'sugar' = '半糖';
+```
+
+**執行結果**
+
+| item_name |
+|---|
+| 經典拿鐵 |
+
+```sql
+-- ❌ 一個箭頭：JSON = 文字
+SELECT item_name
+FROM coffee_orders
+WHERE customization->'sugar' = '半糖';
+```
+
+> 🛑 **資料庫回應**：`invalid input syntax for type json`
+
+左邊是 JSON，資料庫就想把右邊的 `'半糖'` 也當成 JSON 來讀。但 JSON 裡的文字一定要包雙引號，`半糖` 沒有，所以讀不懂、直接報錯。
+
+**情況 2：還要往裡面拿，中間要用一個箭頭 `->`**
+
+黑糖拿鐵的 `toppings` 是一個清單 `["肉桂粉", "雙倍濃縮"]`。想拿出第一個加料：
+
+```sql
+-- ✅ 先用 -> 拿到清單（還是 JSON，可以繼續往裡拿），最後一層才用 ->> 倒出文字
+SELECT customization->'toppings'->>0 AS 第一個加料
+FROM coffee_orders
+WHERE item_name = '黑糖拿鐵';
+```
+
+**執行結果**
+
+| 第一個加料 |
+|---|
+| 肉桂粉 |
+
+`0` 代表清單的第 1 個，電腦從 0 開始數。
+
+```sql
+-- ❌ 第一層就用 ->>：已經倒出來變成文字，就不能再往裡拿
+SELECT customization->>'toppings'->>0
+FROM coffee_orders
+WHERE item_name = '黑糖拿鐵';
+```
+
+> 🛑 **資料庫回應**：`operator does not exist: text ->> integer`
+
+**口訣：要再往裡拿，用一個箭頭；拿到最後要用了，用兩個箭頭。**
+
+| 你要做什麼 | 用哪個 |
+|---|---|
+| 顯示在報表上、拿來比較（`=`、`LIKE`）、轉型（`::BOOLEAN`、`::INT`） | `->>` 兩個箭頭 |
+| 還要往裡面一層一層拿 | `->` 一個箭頭，最後一層再換成 `->>` |
+
+### 名稱不存在，會得到 NULL
+
+美式咖啡和黑糖拿鐵都沒有 `milk` 這一格：
+
+```sql
+SELECT item_name, customization->>'milk' AS 換奶
+FROM coffee_orders;
+```
+
+**執行結果**
+
+| item_name | 換奶 |
+|---|---|
+| 經典拿鐵 | 燕麥奶 |
+| 美式咖啡 | *NULL* |
+| 黑糖拿鐵 | *NULL* |
 
 沒有 `milk` 的那幾筆顯示 `NULL`，不會報錯。
 
@@ -143,7 +238,7 @@ RETURNING customization->>'ice' AS 冰塊;
 |---|---|---|
 | `invalid input syntax for type json` | JSON 裡用了單引號，或多了逗號 | JSON 內部一律雙引號，外層才用單引號 |
 | `operator does not exist: text > integer` | `->>` 取出來是文字 | 加上轉型，如 `(x->>'qty')::INT` |
-| 比對不到值 | 用了 `->` 比對文字 | 改用 `->>` |
+| `invalid input syntax for type json` | 用了 `->`（一個箭頭）去和文字比較 | 改用 `->>`（兩個箭頭） |
 | DBeaver 把 `?` 當成參數 | 工具把 `?` 當佔位符 | 改用 `jsonb_exists(customization, 'toppings')` |
 
 ## ✍️ 動手練
