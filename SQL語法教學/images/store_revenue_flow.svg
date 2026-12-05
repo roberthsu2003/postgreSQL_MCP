@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 460" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" font-family="'PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif">
+<title>各門市業績排名：JOIN、WHERE、GROUP BY 與 COUNT(DISTINCT) 流程</title>
+<defs>
+  <marker id="ar64748b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+  </marker>
+</defs>
+<rect x="1" y="1" width="998" height="458" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+<text x="500" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#1e293b">各門市業績排名：JOIN → WHERE → GROUP BY → 計算</text>
+<text x="500" y="64" text-anchor="middle" font-size="14" fill="#475569">以 4 筆訂單（5 筆明細）為例，看懂三張表怎麼變成業績報表</text>
+
+<!-- ① 左欄：FROM / JOIN + WHERE -->
+<text x="24" y="96" text-anchor="start" font-size="14" font-weight="800" fill="#1e293b">① FROM / JOIN 串三張表 ＋ WHERE 過濾</text>
+
+<rect x="24" y="108" width="94" height="38" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="71" y="131.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a" font-family="'SF Mono','Menlo','Consolas','PingFang TC','Microsoft JhengHei',monospace">stores s</text>
+<line x1="120" y1="127" x2="138" y2="127" stroke="#64748b" stroke-width="2" marker-end="url(#ar64748b)"/>
+
+<rect x="142" y="108" width="102" height="38" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+<text x="193" y="131.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#78350f" font-family="'SF Mono','Menlo','Consolas','PingFang TC','Microsoft JhengHei',monospace">orders o</text>
+<line x1="246" y1="127" x2="264" y2="127" stroke="#64748b" stroke-width="2" marker-end="url(#ar64748b)"/>
+
+<rect x="268" y="108" width="122" height="38" rx="8" fill="#fdf2f8" stroke="#db2777" stroke-width="1.5"/>
+<text x="329" y="131.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#831843" font-family="'SF Mono','Menlo','Consolas','PingFang TC','Microsoft JhengHei',monospace">order_items i</text>
+
+<!-- 明細表格 -->
+<g>
+  <rect x="24" y="160" width="366" height="32" fill="#f1f5f9"/>
+  <text x="72" y="180.5" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">門市</text>
+  <text x="153" y="180.5" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b" font-family="'SF Mono','Menlo','Consolas','PingFang TC','Microsoft JhengHei',monospace">order_id</text>
+  <text x="217" y="180.5" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">狀態</text>
+  <text x="289" y="180.5" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">數量×單價</text>
+  <text x="360" y="180.5" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">小計</text>
+
+  <rect x="24" y="192" width="366" height="32" fill="#dbeafe"/>
+  <text x="72" y="212.5" text-anchor="middle" font-size="12" fill="#1e3a8a">台中逢甲店</text>
+  <text x="153" y="212.5" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">#101</text>
+  <text x="217" y="212.5" text-anchor="middle" font-size="12" fill="#1e3a8a">已完成</text>
+  <text x="289" y="212.5" text-anchor="middle" font-size="12" fill="#1e3a8a">2 × 120</text>
+  <text x="360" y="212.5" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">240</text>
+
+  <rect x="24" y="224" width="366" height="32" fill="#dbeafe"/>
+  <text x="72" y="244.5" text-anchor="middle" font-size="12" fill="#1e3a8a">台中逢甲店</text>
+  <text x="153" y="244.5" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">#101</text>
+  <text x="217" y="244.5" text-anchor="middle" font-size="12" fill="#1e3a8a">已完成</text>
+  <text x="289" y="244.5" text-anchor="middle" font-size="12" fill="#1e3a8a">1 × 85</text>
+  <text x="360" y="244.5" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">85</text>
+
+  <rect x="24" y="256" width="366" height="32" fill="#fef2f2"/>
+  <text x="72" y="276.5" text-anchor="middle" font-size="12" fill="#b91c1c" text-decoration="line-through">台中逢甲店</text>
+  <text x="153" y="276.5" text-anchor="middle" font-size="12" fill="#b91c1c" text-decoration="line-through">#102</text>
+  <text x="217" y="276.5" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">已退款</text>
+  <text x="289" y="276.5" text-anchor="middle" font-size="12" fill="#b91c1c" text-decoration="line-through">1 × 150</text>
+  <text x="360" y="276.5" text-anchor="middle" font-size="12" fill="#b91c1c" text-decoration="line-through">150</text>
+
+  <rect x="24" y="288" width="366" height="32" fill="#dbeafe"/>
+  <text x="72" y="308.5" text-anchor="middle" font-size="12" fill="#1e3a8a">台中逢甲店</text>
+  <text x="153" y="308.5" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">#103</text>
+  <text x="217" y="308.5" text-anchor="middle" font-size="12" fill="#1e3a8a">已完成</text>
+  <text x="289" y="308.5" text-anchor="middle" font-size="12" fill="#1e3a8a">1 × 110</text>
+  <text x="360" y="308.5" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">110</text>
+
+  <rect x="24" y="320" width="366" height="32" fill="#ccfbf1"/>
+  <text x="72" y="340.5" text-anchor="middle" font-size="12" fill="#134e4a">台北信義店</text>
+  <text x="153" y="340.5" text-anchor="middle" font-size="12" font-weight="700" fill="#134e4a">#104</text>
+  <text x="217" y="340.5" text-anchor="middle" font-size="12" fill="#134e4a">已完成</text>
+  <text x="289" y="340.5" text-anchor="middle" font-size="12" fill="#134e4a">2 × 100</text>
+  <text x="360" y="340.5" text-anchor="middle" font-size="12" font-weight="700" fill="#134e4a">200</text>
+
+  <rect x="24" y="160" width="366" height="192" rx="6" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
+  <line x1="24" y1="192" x2="390" y2="192" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="24" y1="224" x2="390" y2="224" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="24" y1="256" x2="390" y2="256" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="24" y1="288" x2="390" y2="288" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="24" y1="320" x2="390" y2="320" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="120" y1="160" x2="120" y2="352" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="186" y1="160" x2="186" y2="352" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="248" y1="160" x2="248" y2="352" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="330" y1="160" x2="330" y2="352" stroke="#cbd5e1" stroke-width="1"/>
+</g>
+<text x="24" y="372" text-anchor="start" font-size="11.5" font-weight="700" fill="#dc2626">❌ #102 為「已退款」，WHERE o.status = '已完成' 直接踢掉</text>
+
+<!-- 箭頭 1 → 2 -->
+<line x1="396" y1="240" x2="428" y2="240" stroke="#64748b" stroke-width="3" marker-end="url(#ar64748b)"/>
+
+<!-- ② 中欄：GROUP BY s.name 分組 -->
+<text x="434" y="96" text-anchor="start" font-size="14" font-weight="800" fill="#1e293b">② GROUP BY s.name 分組</text>
+
+<rect x="434" y="110" width="244" height="156" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="448" y="134" text-anchor="start" font-size="14" font-weight="800" fill="#1e3a8a">台中逢甲店</text>
+<text x="664" y="134" text-anchor="end" font-size="12" font-weight="700" fill="#2563eb">3 筆明細</text>
+<text x="448" y="160" text-anchor="start" font-size="12.5" fill="#1e293b">#101：2×120 = 240</text>
+<text x="448" y="184" text-anchor="start" font-size="12.5" fill="#1e293b">#101：1×85 = 85</text>
+<text x="664" y="184" text-anchor="end" font-size="11.5" font-weight="700" fill="#dc2626">同張訂單</text>
+<text x="448" y="208" text-anchor="start" font-size="12.5" fill="#1e293b">#103：1×110 = 110</text>
+<line x1="448" y1="224" x2="664" y2="224" stroke="#93c5fd" stroke-width="1"/>
+<text x="556" y="248" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">不重複訂單 2 張 ｜ 營業額 435</text>
+
+<rect x="434" y="282" width="244" height="96" rx="10" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5"/>
+<text x="448" y="306" text-anchor="start" font-size="14" font-weight="800" fill="#134e4a">台北信義店</text>
+<text x="664" y="306" text-anchor="end" font-size="12" font-weight="700" fill="#0d9488">1 筆明細</text>
+<text x="448" y="330" text-anchor="start" font-size="12.5" fill="#1e293b">#104：2×100 = 200</text>
+<line x1="448" y1="344" x2="664" y2="344" stroke="#5eead4" stroke-width="1"/>
+<text x="556" y="366" text-anchor="middle" font-size="12" font-weight="700" fill="#134e4a">不重複訂單 1 張 ｜ 營業額 200</text>
+
+<!-- 箭頭 2 → 3 -->
+<line x1="684" y1="240" x2="716" y2="240" stroke="#64748b" stroke-width="3" marker-end="url(#ar64748b)"/>
+
+<!-- ③ 右欄：SELECT 結果 + ORDER BY -->
+<text x="722" y="96" text-anchor="start" font-size="14" font-weight="800" fill="#1e293b">③ SELECT 結果 ＋ ORDER BY</text>
+
+<g>
+  <rect x="722" y="110" width="254" height="36" fill="#f1f5f9"/>
+  <text x="774" y="132.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">門市</text>
+  <text x="861" y="132.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">訂單數</text>
+  <text x="936" y="132.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">營業額 ↓</text>
+
+  <rect x="722" y="146" width="254" height="36" fill="#dbeafe"/>
+  <text x="774" y="168.5" text-anchor="middle" font-size="12.5" fill="#1e3a8a">台中逢甲店</text>
+  <text x="861" y="168.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">2</text>
+  <text x="936" y="168.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">435</text>
+
+  <rect x="722" y="182" width="254" height="36" fill="#ccfbf1"/>
+  <text x="774" y="204.5" text-anchor="middle" font-size="12.5" fill="#134e4a">台北信義店</text>
+  <text x="861" y="204.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#134e4a">1</text>
+  <text x="936" y="204.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#134e4a">200</text>
+
+  <rect x="722" y="110" width="254" height="108" rx="6" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
+  <line x1="722" y1="146" x2="976" y2="146" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="722" y1="182" x2="976" y2="182" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="826" y1="110" x2="826" y2="218" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="896" y1="110" x2="896" y2="218" stroke="#cbd5e1" stroke-width="1"/>
+</g>
+
+<rect x="722" y="236" width="254" height="142" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="849" y="262" text-anchor="middle" font-size="13.5" font-weight="800" fill="#7f1d1d">為什麼要加 DISTINCT？</text>
+<text x="736" y="288" text-anchor="start" font-size="12" fill="#475569">JOIN 明細後，#101 拆成 2 列：</text>
+<text x="736" y="312" text-anchor="start" font-size="12" font-weight="700" fill="#b91c1c">❌ COUNT(*) = 3（算成明細筆數）</text>
+<text x="736" y="336" text-anchor="start" font-size="12" font-weight="700" fill="#15803d">✅ COUNT(DISTINCT order_id) = 2</text>
+<text x="736" y="360" text-anchor="start" font-size="11.5" fill="#475569">（重複的 #101 只算 1 張訂單）</text>
+
+<!-- 底部流程條 -->
+<rect x="24" y="394" width="952" height="44" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="500" y="421" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">執行流程：FROM / JOIN（串明細）→ WHERE（剔退款）→ GROUP BY（依門市分組）→ SELECT（去重算單數、加總營業額）→ ORDER BY（由高到低）</text>
+</svg>
