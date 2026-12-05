@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 280" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" font-family="'PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif">
+<title>本題資料表關聯：customers → orders → order_items（RFM 分析）</title>
+<defs><marker id="ar64748b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
+<rect x="1" y="1" width="998" height="278" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+<text x="500" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#1e293b">本題資料表關聯：customers → orders → order_items（RFM 分析）</text>
+<text x="500" y="57" text-anchor="middle" font-size="13" fill="#475569">串接客戶、已完成訂單與明細，一次算出 R（最近下單）、F（下單次數）、M（消費總額）</text>
+<rect x="24" y="74" width="266" height="152" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+<path d="M24,106 L24,84 Q24,74 34,74 L280,74 Q290,74 290,84 L290,106 Z" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="36" y="95" text-anchor="start" font-size="13.5" font-weight="800" fill="#1e3a8a" font-family="'SF Mono','Menlo','Consolas','PingFang TC','Microsoft JhengHei',monospace">customers c</text>
+<text x="278" y="95" text-anchor="end" font-size="11.5" font-weight="700" fill="#1e3a8a">客戶資料表</text>
+<rect x="34" y="117" width="21" height="14" rx="4" fill="#7c3aed"/>
+<text x="44.5" y="127" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">PK</text>
+<text x="60" y="128" text-anchor="start" font-size="12" font-weight="700" fill="#1e293b" font-family="'SF Mono','Menlo','Consolas','PingFang TC','Microsoft JhengHei',monospace">customer_id</text>
+<text x="278" y="128" text-anchor="end" font-size="11.5" fill="#475569">編號<tspan font-weight="700" fill="#2563eb">・GROUP BY</tspan></text>
+<text x="60" y="154" text-anchor="start" font-size="12" font-weight="700" fill="#1e293b" font-family="'SF Mono','Menlo','Consolas','PingFang TC','Microsoft JhengHei',monospace">name</text>
+<text x="278" y="154" text-anchor="end" font-size="11.5" fill="#475569">客戶<tspan font-weight="700" fill="#2563eb">・GROUP BY</tspan></text>
+<rect x="367" y="74" width="266" height="152" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+<path d="M367,106 L367,84 Q367,74 377,74 L623,74 Q633,74 633,84 L633,106 Z" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="379" y="95" text-anchor="start" font-size="13.5" font-weight="800" fill="#78350f" font-family="'SF Mono','Menlo','Consolas','PingFang TC','Microsoft JhengHei',monospace">orders o</text>
+<text x="621" y="95" text-anchor="end" font-size="11.5" font-weight="700" fill="#78350f">訂單主檔</text>
+<rect x="377" y="117" width="21" height="14" rx="4" fill="#7c3aed"/>
+<text x="387.5" y="127" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">PK</text>
+<text x="403" y="128" text-anchor="start" font-size="12" font-weight="700" fill="#1e293b" font-family="'SF Mono','Menlo','Consolas','PingFang TC','Microsoft JhengHei',monospace">order_id</text>
+<text x="621" y="128" text-anchor="end" font-size="11.5" fill="#475569">F<tspan font-weight="700" fill="#d97706">・COUNT(DISTINCT)</tspan></text>
+<rect x="377" y="143" width="21" height="14" rx="4" fill="#d97706"/>
+<text x="387.5" y="153" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">FK</text>
+<text x="403" y="154" text-anchor="start" font-size="12" font-weight="700" fill="#1e293b" font-family="'SF Mono','Menlo','Consolas','PingFang TC','Microsoft JhengHei',monospace">customer_id</text>
+<text x="621" y="154" text-anchor="end" font-size="11.5" fill="#475569">客戶編號</text>
+<text x="403" y="180" text-anchor="start" font-size="12" font-weight="700" fill="#1e293b" font-family="'SF Mono','Menlo','Consolas','PingFang TC','Microsoft JhengHei',monospace">order_date</text>
+<text x="621" y="180" text-anchor="end" font-size="11.5" fill="#475569">R<tspan font-weight="700" fill="#d97706">・MAX(日期)</tspan></text>
+<text x="403" y="206" text-anchor="start" font-size="12" font-weight="700" fill="#1e293b" font-family="'SF Mono','Menlo','Consolas','PingFang TC','Microsoft JhengHei',monospace">status</text>
+<text x="621" y="206" text-anchor="end" font-size="11.5" fill="#475569">狀態<tspan font-weight="700" fill="#d97706">・WHERE</tspan></text>
+<rect x="710" y="74" width="266" height="152" rx="10" fill="#ffffff" stroke="#db2777" stroke-width="2"/>
+<path d="M710,106 L710,84 Q710,74 720,74 L966,74 Q976,74 976,84 L976,106 Z" fill="#fdf2f8" stroke="#db2777" stroke-width="2"/>
+<text x="722" y="95" text-anchor="start" font-size="13.5" font-weight="800" fill="#831843" font-family="'SF Mono','Menlo','Consolas','PingFang TC','Microsoft JhengHei',monospace">order_items i</text>
+<text x="964" y="95" text-anchor="end" font-size="11.5" font-weight="700" fill="#831843">訂單明細表</text>
+<rect x="720" y="117" width="21" height="14" rx="4" fill="#7c3aed"/>
+<text x="730.5" y="127" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">PK</text>
+<rect x="743" y="117" width="21" height="14" rx="4" fill="#d97706"/>
+<text x="753.5" y="127" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">FK</text>
+<text x="768" y="128" text-anchor="start" font-size="12" font-weight="700" fill="#1e293b" font-family="'SF Mono','Menlo','Consolas','PingFang TC','Microsoft JhengHei',monospace">order_id</text>
+<text x="964" y="128" text-anchor="end" font-size="11.5" fill="#475569">訂單編號</text>
+<text x="768" y="154" text-anchor="start" font-size="12" font-weight="700" fill="#1e293b" font-family="'SF Mono','Menlo','Consolas','PingFang TC','Microsoft JhengHei',monospace">quantity</text>
+<text x="964" y="154" text-anchor="end" font-size="11.5" fill="#475569">M<tspan font-weight="700" fill="#db2777">・SUM 總額</tspan></text>
+<text x="768" y="180" text-anchor="start" font-size="12" font-weight="700" fill="#1e293b" font-family="'SF Mono','Menlo','Consolas','PingFang TC','Microsoft JhengHei',monospace">unit_price</text>
+<text x="964" y="180" text-anchor="end" font-size="11.5" fill="#475569">M<tspan font-weight="700" fill="#db2777">・SUM 總額</tspan></text>
+<line x1="292" y1="138" x2="363" y2="138" stroke="#64748b" stroke-width="2.5" marker-end="url(#ar64748b)"/>
+<text x="298" y="130" text-anchor="start" font-size="12" font-weight="800" fill="#475569">1</text>
+<text x="359" y="130" text-anchor="end" font-size="12" font-weight="800" fill="#475569">N</text>
+<rect x="291.5" y="150" width="74" height="21" rx="10.5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="328.5" y="164.5" text-anchor="middle" font-size="10" font-weight="700" fill="#334155" font-family="'SF Mono','Menlo','Consolas','PingFang TC','Microsoft JhengHei',monospace">customer_id</text>
+<line x1="635" y1="138" x2="706" y2="138" stroke="#64748b" stroke-width="2.5" marker-end="url(#ar64748b)"/>
+<text x="641" y="130" text-anchor="start" font-size="12" font-weight="800" fill="#475569">1</text>
+<text x="702" y="130" text-anchor="end" font-size="12" font-weight="800" fill="#475569">N</text>
+<rect x="634.5" y="150" width="74" height="21" rx="10.5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="671.5" y="164.5" text-anchor="middle" font-size="10" font-weight="700" fill="#334155" font-family="'SF Mono','Menlo','Consolas','PingFang TC','Microsoft JhengHei',monospace">order_id</text>
+<rect x="24" y="238" width="952" height="28" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<text x="500" y="256.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155" font-family="'SF Mono','Menlo','Consolas','PingFang TC','Microsoft JhengHei',monospace">SQL 串接：FROM customers c → JOIN orders o (customer_id) → JOIN order_items i (order_id)</text>
+</svg>

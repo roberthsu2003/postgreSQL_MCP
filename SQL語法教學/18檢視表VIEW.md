@@ -47,6 +47,8 @@
 
 ## 2. CREATE VIEW：把五表 JOIN 存起來
 
+![v_order_details 五張資料表關聯圖](./images/er_18_v_order_details.svg)
+
 ```sql
 CREATE VIEW v_order_details AS
 SELECT
@@ -266,6 +268,8 @@ SELECT * FROM v_customer_public ORDER BY 會員編號 LIMIT 3;
 
 員工通訊錄也一樣，不放薪水：
 
+![本題資料表關聯：stores 與 staff](./images/er_stores_staff.svg)
+
 ```sql
 CREATE VIEW v_staff_directory AS
 SELECT s.name AS 姓名, st.name AS 門市, s.title AS 職稱
@@ -340,6 +344,8 @@ postgresql://mcp_reader:change_me_123@localhost:5432/cafe_shop
 ![一般 VIEW 與物化檢視表的比較](./images/view_vs_matview.svg)
 
 切換到[進階-10](./17索引與效能.md)建立的 `cafe_perf`（5 萬筆訂單），先看直接算「各門市每月營業額」要多久：
+
+![本題資料表關聯：stores、orders、order_items（各門市各月營業額）](./images/er_18_mv_monthly_sales.svg)
 
 ```sql
 EXPLAIN ANALYZE
@@ -447,6 +453,8 @@ WHERE 門市 = '台北信義店' AND 月份 = '2024-12-01';
 
 **會計（`expense_tracker`）：待處理報銷總表**
 
+![本題資料表關聯：員工、報銷單、費用類別](./images/er_18_v_pending_claims.svg)
+
 ```sql
 CREATE VIEW v_pending_claims AS
 SELECT x.claim_id AS 單號, x.claim_date AS 日期, e.name AS 申請人,
@@ -513,6 +521,8 @@ SELECT * FROM v_low_stock ORDER BY 至少要補 DESC, 品項;
 
 <details>
 <summary>看答案</summary>
+
+![本題資料表關聯：categories 與 products](./images/er_categories_products.svg)
 
 ```sql
 CREATE VIEW v_product_margin AS

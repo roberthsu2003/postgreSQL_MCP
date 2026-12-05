@@ -211,6 +211,8 @@ ORDER BY m.item_id;
 
 **訂單配上門市名稱**（兩張表）
 
+![本題資料表關聯：stores 與 orders](./images/er_join_orders_stores.svg)
+
 ```sql
 SELECT o.order_id AS 訂單, o.order_date AS 日期, s.name AS 門市, o.payment_method AS 付款
 FROM orders o
@@ -230,6 +232,8 @@ LIMIT 3;
 | 109 | 2024-01-01 | 台中逢甲店 | LINE Pay |
 
 **每筆明細的門市、商品、小計**（四張表，一路接下去）
+
+![本題資料表關聯：stores、orders、order_items、products](./images/er_join_4tables_detail.svg)
 
 ```sql
 SELECT
@@ -275,6 +279,8 @@ LIMIT 5;
 <details>
 <summary>看答案</summary>
 
+![本題資料表關聯：stores 與 staff](./images/er_stores_staff.svg)
+
 ```sql
 SELECT e.name AS 員工, e.title AS 職稱, s.name AS 門市
 FROM staff e
@@ -300,6 +306,8 @@ ORDER BY s.store_id, e.staff_id;
 <details>
 <summary>看答案</summary>
 
+![本題資料表關聯：categories 與 products](./images/er_categories_products.svg)
+
 ```sql
 SELECT c.name AS 分類, p.name AS 商品, p.price AS 售價
 FROM products p
@@ -324,6 +332,8 @@ ORDER BY c.category_id, p.price DESC;
 
 <details>
 <summary>看答案</summary>
+
+![本題資料表關聯：customers 與 orders（LEFT JOIN + IS NULL）](./images/er_join_no_order_customers.svg)
 
 ```sql
 INSERT INTO customers (name, phone, gender, joined_on)
@@ -351,6 +361,8 @@ WHERE o.order_id IS NULL;
 <details>
 <summary>看答案</summary>
 
+![本題資料表關聯：部門、員工、報銷單、費用類別](./images/er_join_expense_4tables.svg)
+
 ```sql
 SELECT
     d.name AS 部門, e.name AS 員工, c.name AS 費用類別,
@@ -376,6 +388,8 @@ ORDER BY d.name, x.claim_id;
 
 <details>
 <summary>看答案</summary>
+
+![本題資料表關聯：assets 與 asset_borrow_logs](./images/er_join_unreturned_assets.svg)
 
 ```sql
 SELECT a.name AS 設備, l.borrower_name AS 借用人, l.expected_return_date AS 應還日

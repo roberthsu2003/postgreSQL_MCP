@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 310" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" font-family="'PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif">
+<title>本題資料表關聯：orders → IN 子查詢（order_items + products）</title>
+<defs><marker id="ar64748b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
+<rect x="1" y="1" width="998" height="308" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+<text x="500" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#1e293b">本題資料表關聯：orders → IN 子查詢（order_items + products）</text>
+<text x="500" y="57" text-anchor="middle" font-size="13" fill="#475569">內層先串接商品與明細找出含「冰滴咖啡」的訂單編號，外層 orders 再去重算會員人數</text>
+<rect x="24" y="94" width="256" height="152" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+<path d="M24,126 L24,104 Q24,94 34,94 L270,94 Q280,94 280,104 L280,126 Z" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="36" y="115" text-anchor="start" font-size="13.5" font-weight="800" fill="#78350f" font-family="'SF Mono','Menlo','Consolas','PingFang TC','Microsoft JhengHei',monospace">orders o</text>
+<text x="268" y="115" text-anchor="end" font-size="11.5" font-weight="700" fill="#78350f">訂單主檔（外層）</text>
+<rect x="34" y="137" width="21" height="14" rx="4" fill="#7c3aed"/>
+<text x="44.5" y="147" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">PK</text>
+<text x="60" y="148" text-anchor="start" font-size="12" font-weight="700" fill="#1e293b" font-family="'SF Mono','Menlo','Consolas','PingFang TC','Microsoft JhengHei',monospace">order_id</text>
+<text x="268" y="148" text-anchor="end" font-size="11.5" fill="#475569">編號<tspan font-weight="700" fill="#d97706">・WHERE IN</tspan></text>
+<rect x="34" y="163" width="21" height="14" rx="4" fill="#d97706"/>
+<text x="44.5" y="173" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">FK</text>
+<text x="60" y="174" text-anchor="start" font-size="12" font-weight="700" fill="#1e293b" font-family="'SF Mono','Menlo','Consolas','PingFang TC','Microsoft JhengHei',monospace">customer_id</text>
+<text x="268" y="174" text-anchor="end" font-size="11.5" fill="#475569">會員<tspan font-weight="700" fill="#d97706">・DISTINCT</tspan></text>
+<rect x="360" y="72" width="616" height="184" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="376" y="92" text-anchor="start" font-size="12" font-weight="700" fill="#475569">IN 子查詢：買過「冰滴咖啡」的 order_id 清單</text>
+<rect x="376" y="100" width="256" height="144" rx="10" fill="#ffffff" stroke="#db2777" stroke-width="2"/>
+<path d="M376,132 L376,110 Q376,100 386,100 L622,100 Q632,100 632,110 L632,132 Z" fill="#fdf2f8" stroke="#db2777" stroke-width="2"/>
+<text x="388" y="121" text-anchor="start" font-size="13.5" font-weight="800" fill="#831843" font-family="'SF Mono','Menlo','Consolas','PingFang TC','Microsoft JhengHei',monospace">order_items i</text>
+<text x="620" y="121" text-anchor="end" font-size="11.5" font-weight="700" fill="#831843">訂單明細表</text>
+<rect x="386" y="143" width="21" height="14" rx="4" fill="#7c3aed"/>
+<text x="396.5" y="153" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">PK</text>
+<rect x="409" y="143" width="21" height="14" rx="4" fill="#d97706"/>
+<text x="419.5" y="153" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">FK</text>
+<text x="434" y="154" text-anchor="start" font-size="12" font-weight="700" fill="#1e293b" font-family="'SF Mono','Menlo','Consolas','PingFang TC','Microsoft JhengHei',monospace">order_id</text>
+<text x="620" y="154" text-anchor="end" font-size="11.5" fill="#475569">訂單<tspan font-weight="700" fill="#db2777">・回傳清單</tspan></text>
+<rect x="386" y="169" width="21" height="14" rx="4" fill="#7c3aed"/>
+<text x="396.5" y="179" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">PK</text>
+<rect x="409" y="169" width="21" height="14" rx="4" fill="#d97706"/>
+<text x="419.5" y="179" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">FK</text>
+<text x="434" y="180" text-anchor="start" font-size="12" font-weight="700" fill="#1e293b" font-family="'SF Mono','Menlo','Consolas','PingFang TC','Microsoft JhengHei',monospace">product_id</text>
+<text x="620" y="180" text-anchor="end" font-size="11.5" fill="#475569">商品編號</text>
+<rect x="704" y="100" width="256" height="144" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+<path d="M704,132 L704,110 Q704,100 714,100 L950,100 Q960,100 960,110 L960,132 Z" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+<text x="716" y="121" text-anchor="start" font-size="13.5" font-weight="800" fill="#134e4a" font-family="'SF Mono','Menlo','Consolas','PingFang TC','Microsoft JhengHei',monospace">products p</text>
+<text x="948" y="121" text-anchor="end" font-size="11.5" font-weight="700" fill="#134e4a">商品資料表</text>
+<rect x="714" y="143" width="21" height="14" rx="4" fill="#7c3aed"/>
+<text x="724.5" y="153" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">PK</text>
+<text x="740" y="154" text-anchor="start" font-size="12" font-weight="700" fill="#1e293b" font-family="'SF Mono','Menlo','Consolas','PingFang TC','Microsoft JhengHei',monospace">product_id</text>
+<text x="948" y="154" text-anchor="end" font-size="11.5" fill="#475569">商品編號</text>
+<text x="740" y="180" text-anchor="start" font-size="12" font-weight="700" fill="#1e293b" font-family="'SF Mono','Menlo','Consolas','PingFang TC','Microsoft JhengHei',monospace">name</text>
+<text x="948" y="180" text-anchor="end" font-size="11.5" fill="#475569">名稱<tspan font-weight="700" fill="#0d9488">・= '冰滴咖啡'</tspan></text>
+<line x1="282" y1="164" x2="356" y2="164" stroke="#64748b" stroke-width="2.5" marker-end="url(#ar64748b)"/>
+<text x="288" y="156" text-anchor="start" font-size="12" font-weight="800" fill="#475569">1</text>
+<text x="352" y="156" text-anchor="end" font-size="12" font-weight="800" fill="#475569">N</text>
+<rect x="285.0" y="176" width="70" height="21" rx="10.5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="320.0" y="190.5" text-anchor="middle" font-size="10" font-weight="700" fill="#334155" font-family="'SF Mono','Menlo','Consolas','PingFang TC','Microsoft JhengHei',monospace">order_id</text>
+<line x1="702" y1="164" x2="636" y2="164" stroke="#64748b" stroke-width="2.5" marker-end="url(#ar64748b)"/>
+<text x="640" y="156" text-anchor="start" font-size="12" font-weight="800" fill="#475569">N</text>
+<text x="696" y="156" text-anchor="end" font-size="12" font-weight="800" fill="#475569">1</text>
+<rect x="633.0" y="176" width="70" height="21" rx="10.5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="668.0" y="190.5" text-anchor="middle" font-size="10" font-weight="700" fill="#334155" font-family="'SF Mono','Menlo','Consolas','PingFang TC','Microsoft JhengHei',monospace">product_id</text>
+<rect x="24" y="268" width="952" height="28" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<text x="500" y="286.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155" font-family="'SF Mono','Menlo','Consolas','PingFang TC','Microsoft JhengHei',monospace">SQL 流程：外層 orders o WHERE o.order_id IN (SELECT i.order_id FROM order_items i JOIN products p ...)</text>
+</svg>

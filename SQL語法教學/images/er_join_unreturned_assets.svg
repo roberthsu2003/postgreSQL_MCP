@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 280" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" font-family="'PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif">
+<title>本題資料表關聯：assets → asset_borrow_logs（未歸還設備）</title>
+<defs><marker id="ar64748b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
+<rect x="1" y="1" width="998" height="278" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+<text x="500" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#1e293b">本題資料表關聯：assets → asset_borrow_logs（未歸還設備）</text>
+<text x="500" y="57" text-anchor="middle" font-size="13" fill="#475569">借還紀錄檔只記資產編號，串接資產主檔取設備名稱，再用 actual_return_date IS NULL 篩出未歸還</text>
+<rect x="60" y="74" width="340" height="152" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+<path d="M60,106 L60,84 Q60,74 70,74 L390,74 Q400,74 400,84 L400,106 Z" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+<text x="72" y="95" text-anchor="start" font-size="13.5" font-weight="800" fill="#134e4a" font-family="'SF Mono','Menlo','Consolas','PingFang TC','Microsoft JhengHei',monospace">assets a</text>
+<text x="388" y="95" text-anchor="end" font-size="11.5" font-weight="700" fill="#134e4a">資產與耗材主檔</text>
+<rect x="70" y="117" width="21" height="14" rx="4" fill="#7c3aed"/>
+<text x="80.5" y="127" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">PK</text>
+<text x="96" y="128" text-anchor="start" font-size="12" font-weight="700" fill="#1e293b" font-family="'SF Mono','Menlo','Consolas','PingFang TC','Microsoft JhengHei',monospace">asset_id</text>
+<text x="388" y="128" text-anchor="end" font-size="11.5" fill="#475569">資產編號</text>
+<text x="96" y="154" text-anchor="start" font-size="12" font-weight="700" fill="#1e293b" font-family="'SF Mono','Menlo','Consolas','PingFang TC','Microsoft JhengHei',monospace">name</text>
+<text x="388" y="154" text-anchor="end" font-size="11.5" fill="#475569">設備名稱<tspan font-weight="700" fill="#0d9488">・SELECT</tspan></text>
+<rect x="600" y="74" width="340" height="152" rx="10" fill="#ffffff" stroke="#db2777" stroke-width="2"/>
+<path d="M600,106 L600,84 Q600,74 610,74 L930,74 Q940,74 940,84 L940,106 Z" fill="#fdf2f8" stroke="#db2777" stroke-width="2"/>
+<text x="612" y="95" text-anchor="start" font-size="12.5" font-weight="800" fill="#831843" font-family="'SF Mono','Menlo','Consolas','PingFang TC','Microsoft JhengHei',monospace">asset_borrow_logs l</text>
+<text x="928" y="95" text-anchor="end" font-size="11.5" font-weight="700" fill="#831843">設備借還紀錄檔</text>
+<rect x="610" y="117" width="21" height="14" rx="4" fill="#d97706"/>
+<text x="620.5" y="127" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">FK</text>
+<text x="636" y="128" text-anchor="start" font-size="12" font-weight="700" fill="#1e293b" font-family="'SF Mono','Menlo','Consolas','PingFang TC','Microsoft JhengHei',monospace">asset_id</text>
+<text x="928" y="128" text-anchor="end" font-size="11.5" fill="#475569">資產編號</text>
+<text x="636" y="154" text-anchor="start" font-size="12" font-weight="700" fill="#1e293b" font-family="'SF Mono','Menlo','Consolas','PingFang TC','Microsoft JhengHei',monospace">borrower_name</text>
+<text x="928" y="154" text-anchor="end" font-size="11.5" fill="#475569">借用人<tspan font-weight="700" fill="#db2777">・SELECT</tspan></text>
+<text x="636" y="180" text-anchor="start" font-size="12" font-weight="700" fill="#1e293b" font-family="'SF Mono','Menlo','Consolas','PingFang TC','Microsoft JhengHei',monospace">expected_return_date</text>
+<text x="928" y="180" text-anchor="end" font-size="11.5" fill="#475569">應還日<tspan font-weight="700" fill="#db2777">・SELECT</tspan></text>
+<text x="636" y="206" text-anchor="start" font-size="12" font-weight="700" fill="#1e293b" font-family="'SF Mono','Menlo','Consolas','PingFang TC','Microsoft JhengHei',monospace">actual_return_date</text>
+<text x="928" y="206" text-anchor="end" font-size="11.5" fill="#475569">實還日<tspan font-weight="700" fill="#db2777">・IS NULL</tspan></text>
+<line x1="402" y1="138" x2="596" y2="138" stroke="#64748b" stroke-width="2.5" marker-end="url(#ar64748b)"/>
+<text x="408" y="130" text-anchor="start" font-size="12" font-weight="800" fill="#475569">1</text>
+<text x="592" y="130" text-anchor="end" font-size="12" font-weight="800" fill="#475569">N</text>
+<rect x="417.0" y="150" width="166" height="21" rx="10.5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="500.0" y="164.5" text-anchor="middle" font-size="10" font-weight="700" fill="#334155" font-family="'SF Mono','Menlo','Consolas','PingFang TC','Microsoft JhengHei',monospace">a.asset_id = l.asset_id</text>
+<rect x="24" y="238" width="952" height="28" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<text x="500" y="256.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155" font-family="'SF Mono','Menlo','Consolas','PingFang TC','Microsoft JhengHei',monospace">SQL 串接：FROM asset_borrow_logs l → JOIN assets a ON l.asset_id = a.asset_id</text>
+</svg>

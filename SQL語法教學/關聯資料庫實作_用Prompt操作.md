@@ -166,6 +166,8 @@ SELECT name FROM customers WHERE customer_id NOT IN (SELECT customer_id FROM ord
 <details>
 <summary>看答案</summary>
 
+![本題資料表關聯：stores、orders、order_items（各門市各月營業額）](./images/er_18_mv_monthly_sales.svg)
+
 ```sql
 SELECT
     s.name AS 門市,
@@ -197,6 +199,8 @@ ORDER BY s.store_id;
 <details>
 <summary>看答案</summary>
 
+![本題資料表關聯：部門、員工、報銷單](./images/er_expense_dept.svg)
+
 ```sql
 SELECT
     d.name AS 部門,
@@ -225,6 +229,8 @@ ORDER BY 合計 DESC;
 
 <details>
 <summary>看答案</summary>
+
+![本題資料表關聯：員工與每日打卡明細](./images/er_hr_attendance.svg)
 
 ```sql
 SELECT
@@ -288,6 +294,8 @@ ORDER BY 至少補貨量 DESC;
 <details>
 <summary>看答案</summary>
 
+![本題資料表關聯：customers、orders、order_items（RFM 分析）](./images/er_rfm_customers.svg)
+
 ```sql
 SELECT
     c.name AS 客戶,
@@ -334,6 +342,8 @@ R（最近一次）、F（頻率）、M（金額）是業務常用的客戶分�
 <details>
 <summary>第 1 題答案</summary>
 
+![本題資料表關聯：stores、orders、order_items](./images/er_store_revenue.svg)
+
 ```sql
 SELECT s.name AS 門市, COUNT(DISTINCT o.order_id) AS 訂單數, SUM(i.quantity * i.unit_price) AS 營業額
 FROM orders o
@@ -358,6 +368,8 @@ ORDER BY 營業額 DESC;
 
 <details>
 <summary>第 2 題答案</summary>
+
+![本題資料表關聯：products、order_items、orders](./images/er_ch4_top_products.svg)
 
 ```sql
 SELECT p.name AS 商品, SUM(i.quantity) AS 銷量
@@ -385,6 +397,8 @@ LIMIT 5;
 <details>
 <summary>第 3 題答案</summary>
 
+![本題資料表關聯：orders 與 order_items（會員與散客營業額）](./images/er_ch4_member_vs_guest.svg)
+
 ```sql
 SELECT
     CASE WHEN o.customer_id IS NULL THEN '散客' ELSE '會員' END AS 客群,
@@ -408,6 +422,8 @@ ORDER BY 營業額 DESC;
 
 <details>
 <summary>第 4 題答案</summary>
+
+![本題資料表關聯：stores、staff、orders、order_items](./images/er_13_staff_performance.svg)
 
 ```sql
 SELECT e.name AS 店員, s.name AS 門市, SUM(i.quantity * i.unit_price) AS 業績

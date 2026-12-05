@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 280" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" font-family="'PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif">
+<title>本題資料表關聯：orders ← customers（LEFT JOIN 保住散客）</title>
+<defs><marker id="ar64748b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
+<rect x="1" y="1" width="998" height="278" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+<text x="500" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#1e293b">本題資料表關聯：orders ← customers（LEFT JOIN 保住散客）</text>
+<text x="500" y="57" text-anchor="middle" font-size="13" fill="#475569">orders.customer_id 可為 NULL（散客沒會員編號），用 LEFT JOIN 才不會把散客訂單丟掉</text>
+<rect x="60" y="74" width="340" height="152" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+<path d="M60,106 L60,84 Q60,74 70,74 L390,74 Q400,74 400,84 L400,106 Z" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="72" y="95" text-anchor="start" font-size="13.5" font-weight="800" fill="#78350f" font-family="'SF Mono','Menlo','Consolas','PingFang TC','Microsoft JhengHei',monospace">orders o</text>
+<text x="388" y="95" text-anchor="end" font-size="11.5" font-weight="700" fill="#78350f">訂單主檔（左表・全留）</text>
+<rect x="70" y="117" width="21" height="14" rx="4" fill="#7c3aed"/>
+<text x="80.5" y="127" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">PK</text>
+<text x="96" y="128" text-anchor="start" font-size="12" font-weight="700" fill="#1e293b" font-family="'SF Mono','Menlo','Consolas','PingFang TC','Microsoft JhengHei',monospace">order_id</text>
+<text x="388" y="128" text-anchor="end" font-size="11.5" fill="#475569">訂單編號<tspan font-weight="700" fill="#d97706">・COUNT(*)</tspan></text>
+<rect x="70" y="143" width="21" height="14" rx="4" fill="#d97706"/>
+<text x="80.5" y="153" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">FK</text>
+<text x="96" y="154" text-anchor="start" font-size="12" font-weight="700" fill="#1e293b" font-family="'SF Mono','Menlo','Consolas','PingFang TC','Microsoft JhengHei',monospace">customer_id</text>
+<text x="388" y="154" text-anchor="end" font-size="11.5" fill="#475569">會員編號<tspan font-weight="700" fill="#d97706">・可為 NULL</tspan></text>
+<rect x="600" y="74" width="340" height="152" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+<path d="M600,106 L600,84 Q600,74 610,74 L930,74 Q940,74 940,84 L940,106 Z" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="612" y="95" text-anchor="start" font-size="13.5" font-weight="800" fill="#1e3a8a" font-family="'SF Mono','Menlo','Consolas','PingFang TC','Microsoft JhengHei',monospace">customers c</text>
+<text x="928" y="95" text-anchor="end" font-size="11.5" font-weight="700" fill="#1e3a8a">會員資料表（右表）</text>
+<rect x="610" y="117" width="21" height="14" rx="4" fill="#7c3aed"/>
+<text x="620.5" y="127" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">PK</text>
+<text x="636" y="128" text-anchor="start" font-size="12" font-weight="700" fill="#1e293b" font-family="'SF Mono','Menlo','Consolas','PingFang TC','Microsoft JhengHei',monospace">customer_id</text>
+<text x="928" y="128" text-anchor="end" font-size="11.5" fill="#475569">會員編號</text>
+<text x="636" y="154" text-anchor="start" font-size="12" font-weight="700" fill="#1e293b" font-family="'SF Mono','Menlo','Consolas','PingFang TC','Microsoft JhengHei',monospace">name</text>
+<text x="928" y="154" text-anchor="end" font-size="11.5" fill="#475569">會員姓名（散客配 NULL）</text>
+<line x1="598" y1="138" x2="404" y2="138" stroke="#64748b" stroke-width="2.5" marker-end="url(#ar64748b)"/>
+<text x="408" y="130" text-anchor="start" font-size="12" font-weight="800" fill="#475569">N</text>
+<text x="592" y="130" text-anchor="end" font-size="12" font-weight="800" fill="#475569">0..1</text>
+<rect x="407.0" y="150" width="186" height="21" rx="10.5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="500.0" y="164.5" text-anchor="middle" font-size="10" font-weight="700" fill="#334155" font-family="'SF Mono','Menlo','Consolas','PingFang TC','Microsoft JhengHei',monospace">o.customer_id = c.customer_id</text>
+<rect x="24" y="238" width="952" height="28" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<text x="500" y="256.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155" font-family="'SF Mono','Menlo','Consolas','PingFang TC','Microsoft JhengHei',monospace">SQL 串接：FROM orders o  LEFT JOIN  customers c ON o.customer_id = c.customer_id</text>
+</svg>
