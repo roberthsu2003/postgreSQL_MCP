@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="340" viewBox="0 0 960 340" font-family="'PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="958" height="338" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="480" y="30" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">一位員工 對 多筆打卡：打卡紀錄只記工號，查詢時再接回姓名與部門</text>
+
+  <!-- employees -->
+  <text x="160" y="90" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">employees（這個人只有 1 列）</text>
+  <rect x="40" y="101" width="240" height="150" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <rect x="60" y="118" width="64" height="30" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="92" y="139" text-anchor="middle" font-size="16" font-weight="700" fill="#78350f" font-family="Menlo,Consolas,monospace">E02</text>
+  <text x="136" y="140" font-size="12" fill="#64748b">emp_id（PK）</text>
+  <text x="60" y="180" font-size="18" font-weight="700" fill="#1e3a8a">林志明</text>
+  <text x="60" y="208" font-size="14" fill="#334155">部門：資訊技術部</text>
+  <text x="60" y="232" font-size="14" fill="#334155">職稱：後端工程師</text>
+
+  <!-- attendance -->
+  <text x="740" y="56" text-anchor="middle" font-size="14" font-weight="700" fill="#78350f">attendance（5 列，一列 = 某人的某一天）</text>
+  <g font-size="14">
+    <path d="M282,176 C420,176 420,88 554,88" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M282,176 C420,176 420,132 554,132" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M282,176 L554,176" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M282,176 C420,176 420,220 554,220" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M282,176 C420,176 420,264 554,264" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <g transform="translate(560,70)">
+      <rect width="360" height="36" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+      <rect x="10" y="6" width="44" height="24" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="32" y="23" text-anchor="middle" font-weight="700" fill="#78350f" font-family="Menlo,Consolas,monospace">E02</text>
+      <text x="68" y="24" fill="#334155" font-family="Menlo,Consolas,monospace">2024-03-04</text>
+      <text x="200" y="24" fill="#dc2626" font-weight="700" font-family="Menlo,Consolas,monospace">09:15</text><text x="251" y="24" fill="#334155" font-family="Menlo,Consolas,monospace">→ 20:30</text>
+    </g>
+    <g transform="translate(560,114)">
+      <rect width="360" height="36" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+      <rect x="10" y="6" width="44" height="24" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="32" y="23" text-anchor="middle" font-weight="700" fill="#78350f" font-family="Menlo,Consolas,monospace">E02</text>
+      <text x="68" y="24" fill="#334155" font-family="Menlo,Consolas,monospace">2024-03-05</text>
+      <text x="200" y="24" fill="#334155" font-family="Menlo,Consolas,monospace">08:59 → 18:30</text>
+    </g>
+    <g transform="translate(560,158)">
+      <rect width="360" height="36" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+      <rect x="10" y="6" width="44" height="24" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="32" y="23" text-anchor="middle" font-weight="700" fill="#78350f" font-family="Menlo,Consolas,monospace">E02</text>
+      <text x="68" y="24" fill="#334155" font-family="Menlo,Consolas,monospace">2024-03-06</text>
+      <text x="200" y="24" fill="#dc2626" font-weight="700" font-family="Menlo,Consolas,monospace">09:03</text><text x="251" y="24" fill="#334155" font-family="Menlo,Consolas,monospace">→ 19:10</text>
+    </g>
+    <g transform="translate(560,202)">
+      <rect width="360" height="36" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+      <rect x="10" y="6" width="44" height="24" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="32" y="23" text-anchor="middle" font-weight="700" fill="#78350f" font-family="Menlo,Consolas,monospace">E02</text>
+      <text x="68" y="24" fill="#334155" font-family="Menlo,Consolas,monospace">2024-03-07</text>
+      <text x="200" y="24" fill="#334155" font-family="Menlo,Consolas,monospace">08:56 → 18:45</text>
+    </g>
+    <g transform="translate(560,246)">
+      <rect width="360" height="36" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+      <rect x="10" y="6" width="44" height="24" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="32" y="23" text-anchor="middle" font-weight="700" fill="#78350f" font-family="Menlo,Consolas,monospace">E02</text>
+      <text x="68" y="24" fill="#334155" font-family="Menlo,Consolas,monospace">2024-03-08</text>
+      <text x="200" y="24" fill="#334155" font-family="Menlo,Consolas,monospace">08:59 → 18:20</text>
+    </g>
+  </g>
+  <rect x="360" y="164" width="116" height="24" rx="12" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="418" y="181" text-anchor="middle" font-size="12" fill="#475569" font-family="Menlo,Consolas,monospace">emp_id = 'E02'</text>
+
+  <text x="480" y="302" text-anchor="middle" font-size="13" fill="#64748b">主鍵是 (emp_id, work_date)：同一人同一天只有一列。姓名、部門不再重抄，調部門只改 employees 一次。</text>
+  <text x="480" y="322" text-anchor="middle" font-size="13" fill="#64748b"><tspan fill="#dc2626" font-weight="700">紅字</tspan>＝上班打卡晚於 09:00，就是 S2 遲到名單會找到的紀錄。</text>
+</svg>

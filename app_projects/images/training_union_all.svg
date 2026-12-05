@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="380" viewBox="0 0 960 380" font-family="'PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="958" height="378" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="480" y="32" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">C02 完整簽到表：兩份名單分開存，要看時再用 UNION ALL 上下疊起來</text>
+
+  <!-- internal -->
+  <rect x="20" y="56" width="380" height="148" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="36" y="80" font-size="14" font-weight="700" fill="#1e3a8a">內部：employee_enrollments ＋ employees</text>
+  <line x1="32" y1="90" x2="388" y2="90" stroke="#bfdbfe"/>
+  <g font-size="13" fill="#0f172a">
+    <text x="40" y="114" font-family="Menlo,Consolas,monospace" fill="#1e40af">E01</text><text x="100" y="114">陳小華</text><text x="200" y="114" fill="#475569">業務發展部</text>
+    <text x="40" y="140" font-family="Menlo,Consolas,monospace" fill="#1e40af">E02</text><text x="100" y="140">林志明</text><text x="200" y="140" fill="#475569">資訊技術部</text>
+    <text x="40" y="166" font-family="Menlo,Consolas,monospace" fill="#1e40af">E04</text><text x="100" y="166">張大同</text><text x="200" y="166" fill="#475569">管理行政部</text>
+    <text x="40" y="192" font-family="Menlo,Consolas,monospace" fill="#1e40af">E06</text><text x="100" y="192">劉國強</text><text x="200" y="192" fill="#475569">資訊技術部</text>
+  </g>
+
+  <!-- external -->
+  <rect x="20" y="236" width="380" height="122" rx="12" fill="#fdf2f8" stroke="#db2777" stroke-width="2"/>
+  <text x="36" y="260" font-size="14" font-weight="700" fill="#831843">外部：guest_enrollments ＋ guests</text>
+  <line x1="32" y1="270" x2="388" y2="270" stroke="#fbcfe8"/>
+  <g font-size="13" fill="#0f172a">
+    <text x="40" y="294">趙文華</text><text x="140" y="294" fill="#475569">順發貿易</text>
+    <text x="40" y="320">周建宏</text><text x="140" y="320" fill="#475569">宏達物流</text>
+    <text x="40" y="346">陳小華</text><text x="140" y="346" fill="#475569">金福食品</text>
+  </g>
+
+  <!-- union all -->
+  <path d="M404,130 C450,130 450,170 512,170" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <path d="M404,296 C450,296 450,250 512,250" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="408" y="194" width="100" height="32" rx="16" fill="#0f172a"/>
+  <text x="458" y="215" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff" font-family="Menlo,Consolas,monospace">UNION ALL</text>
+
+  <!-- result -->
+  <rect x="520" y="56" width="420" height="270" rx="12" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+  <text x="536" y="80" font-size="14" font-weight="700" fill="#0f172a">結果：C02 共 7 列</text>
+  <g font-size="13">
+    <rect x="532" y="90" width="396" height="26" fill="#e2e8f0"/>
+    <text x="560" y="108" text-anchor="middle" font-weight="700" fill="#334155">身分</text>
+    <text x="620" y="108" font-weight="700" fill="#334155">姓名</text>
+    <text x="730" y="108" font-weight="700" fill="#334155">部門／公司</text>
+
+    <rect x="532" y="116" width="396" height="26" fill="#fef9c3"/>
+    <rect x="538" y="120" width="44" height="18" rx="9" fill="#dbeafe"/><text x="560" y="134" text-anchor="middle" font-size="12" fill="#1e3a8a">內部</text>
+    <text x="620" y="134" fill="#0f172a" font-weight="700">陳小華</text><text x="730" y="134" fill="#475569">業務發展部</text>
+
+    <rect x="538" y="146" width="44" height="18" rx="9" fill="#dbeafe"/><text x="560" y="160" text-anchor="middle" font-size="12" fill="#1e3a8a">內部</text>
+    <text x="620" y="160" fill="#0f172a">林志明</text><text x="730" y="160" fill="#475569">資訊技術部</text>
+
+    <rect x="538" y="172" width="44" height="18" rx="9" fill="#dbeafe"/><text x="560" y="186" text-anchor="middle" font-size="12" fill="#1e3a8a">內部</text>
+    <text x="620" y="186" fill="#0f172a">張大同</text><text x="730" y="186" fill="#475569">管理行政部</text>
+
+    <rect x="538" y="198" width="44" height="18" rx="9" fill="#dbeafe"/><text x="560" y="212" text-anchor="middle" font-size="12" fill="#1e3a8a">內部</text>
+    <text x="620" y="212" fill="#0f172a">劉國強</text><text x="730" y="212" fill="#475569">資訊技術部</text>
+
+    <line x1="532" y1="220" x2="928" y2="220" stroke="#94a3b8" stroke-dasharray="4 3"/>
+
+    <rect x="538" y="224" width="44" height="18" rx="9" fill="#fce7f3"/><text x="560" y="238" text-anchor="middle" font-size="12" fill="#831843">外部</text>
+    <text x="620" y="238" fill="#0f172a">趙文華</text><text x="730" y="238" fill="#475569">順發貿易</text>
+
+    <rect x="538" y="250" width="44" height="18" rx="9" fill="#fce7f3"/><text x="560" y="264" text-anchor="middle" font-size="12" fill="#831843">外部</text>
+    <text x="620" y="264" fill="#0f172a">周建宏</text><text x="730" y="264" fill="#475569">宏達物流</text>
+
+    <rect x="532" y="272" width="396" height="26" fill="#fef9c3"/>
+    <rect x="538" y="276" width="44" height="18" rx="9" fill="#fce7f3"/><text x="560" y="290" text-anchor="middle" font-size="12" fill="#831843">外部</text>
+    <text x="620" y="290" fill="#0f172a" font-weight="700">陳小華</text><text x="730" y="290" fill="#475569">金福食品</text>
+  </g>
+  <text x="536" y="316" font-size="12" fill="#a16207">黃底兩列同名不同人：統計人數不能只用姓名去重</text>
+  <text x="520" y="352" font-size="13" fill="#64748b">每一段 SELECT 自己加上「身分」欄，疊起來後還分得出誰是誰。</text>
+</svg>

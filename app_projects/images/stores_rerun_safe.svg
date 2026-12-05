@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="350" viewBox="0 0 960 350" font-family="'PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="958" height="348" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="480" y="32" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">同一份 4 月交易檔不小心跑兩次，資料也不會變多</text>
+
+  <!-- pipeline -->
+  <rect x="20" y="54" width="190" height="72" rx="12" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+  <text x="115" y="84" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">4 月交易檔</text>
+  <text x="115" y="106" text-anchor="middle" font-size="12" fill="#475569">7 筆明細、5 張訂單</text>
+  <line x1="212" y1="90" x2="246" y2="90" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <rect x="250" y="54" width="180" height="72" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="340" y="84" text-anchor="middle" font-size="14" font-weight="700" fill="#78350f">raw_sales 暫存表</text>
+  <text x="340" y="106" text-anchor="middle" font-size="12" fill="#92400e">15 欄全 TEXT，先收下</text>
+  <line x1="432" y1="90" x2="466" y2="90" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <rect x="470" y="54" width="270" height="72" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="605" y="84" text-anchor="middle" font-size="13" font-weight="700" fill="#4c1d95" font-family="Menlo,Consolas,monospace">INSERT … SELECT …</text>
+  <text x="605" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#4c1d95" font-family="Menlo,Consolas,monospace">ON CONFLICT DO NOTHING</text>
+  <line x1="742" y1="90" x2="776" y2="90" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <rect x="780" y="54" width="160" height="72" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="860" y="84" text-anchor="middle" font-size="14" font-weight="700" fill="#14532d">6 張正式表</text>
+  <text x="860" y="106" text-anchor="middle" font-size="12" fill="#166534">stores … order_items</text>
+
+  <!-- run 1 -->
+  <rect x="20" y="148" width="920" height="70" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="40" y="178" font-size="15" font-weight="700" fill="#14532d">第 1 次執行</text>
+  <text x="40" y="202" font-size="12" fill="#166534">新資料 → 寫入</text>
+  <g font-size="14" fill="#0f172a">
+    <text x="210" y="190" font-family="Menlo,Consolas,monospace">orders</text>
+    <text x="300" y="190">22 → <tspan font-weight="700" fill="#15803d">27</tspan>（+5）</text>
+    <text x="450" y="190" font-family="Menlo,Consolas,monospace">order_items</text>
+    <text x="570" y="190">31 → <tspan font-weight="700" fill="#15803d">38</tspan>（+7）</text>
+  </g>
+  <text x="720" y="180" font-size="12" fill="#166534">順便補進新主檔：</text>
+  <text x="720" y="200" font-size="12" fill="#166534">1 位店員、3 項商品、1 位會員</text>
+
+  <!-- run 2 -->
+  <rect x="20" y="230" width="920" height="70" rx="12" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="40" y="260" font-size="15" font-weight="700" fill="#334155">第 2 次執行</text>
+  <text x="40" y="284" font-size="12" fill="#475569">不小心重跑</text>
+  <g font-size="14" fill="#0f172a">
+    <text x="210" y="272" font-family="Menlo,Consolas,monospace">orders</text>
+    <text x="300" y="272">27 → <tspan font-weight="700">27</tspan>（+0）</text>
+    <text x="450" y="272" font-family="Menlo,Consolas,monospace">order_items</text>
+    <text x="570" y="272">38 → <tspan font-weight="700">38</tspan>（+0）</text>
+  </g>
+  <text x="720" y="262" font-size="12" fill="#475569">唯一鍵已存在 → 自動略過</text>
+  <text x="720" y="282" font-size="12" fill="#475569">不重複寫入，也不報錯</text>
+
+  <text x="480" y="330" text-anchor="middle" font-size="12" fill="#64748b">關鍵：每張表都有唯一鍵 —— 門市名、(店員, 門市)、商品名、會員電話、order_id、(order_id, product_id)</text>
+</svg>

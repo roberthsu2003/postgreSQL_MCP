@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="432" viewBox="0 0 960 432" font-family="'PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="958" height="430" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- ===== Excel wide table ===== -->
+  <text x="20" y="34" font-size="17" font-weight="700" fill="#0f172a">Excel 寬表：每台設備都要有 14 格，用不到的只能留白</text>
+  <g font-size="13" text-anchor="middle">
+    <!-- header -->
+    <rect x="20" y="50" width="230" height="30" fill="#e2e8f0" stroke="#94a3b8"/>
+    <text x="135" y="70" font-weight="700" fill="#334155">共通 6 欄（編號、類型…）</text>
+    <rect x="250" y="50" width="86" height="30" fill="#dbeafe" stroke="#94a3b8"/><text x="293" y="70" font-weight="700" fill="#1e3a8a">CPU</text>
+    <rect x="336" y="50" width="86" height="30" fill="#dbeafe" stroke="#94a3b8"/><text x="379" y="70" font-weight="700" fill="#1e3a8a">記憶體</text>
+    <rect x="422" y="50" width="86" height="30" fill="#dbeafe" stroke="#94a3b8"/><text x="465" y="70" font-weight="700" fill="#1e3a8a">螢幕</text>
+    <rect x="508" y="50" width="86" height="30" fill="#fef3c7" stroke="#94a3b8"/><text x="551" y="70" font-weight="700" fill="#78350f">亮度</text>
+    <rect x="594" y="50" width="86" height="30" fill="#fef3c7" stroke="#94a3b8"/><text x="637" y="70" font-weight="700" fill="#78350f">解析度</text>
+    <rect x="680" y="50" width="86" height="30" fill="#dcfce7" stroke="#94a3b8"/><text x="723" y="70" font-weight="700" fill="#14532d">列印速度</text>
+    <rect x="766" y="50" width="86" height="30" fill="#dcfce7" stroke="#94a3b8"/><text x="809" y="70" font-weight="700" fill="#14532d">雙面</text>
+    <rect x="852" y="50" width="88" height="30" fill="#dcfce7" stroke="#94a3b8"/><text x="896" y="70" font-weight="700" fill="#14532d">紙張</text>
+
+    <!-- row NB -->
+    <rect x="20" y="80" width="230" height="30" fill="#ffffff" stroke="#cbd5e1"/><text x="135" y="100" fill="#0f172a">NB-001 筆電 …</text>
+    <rect x="250" y="80" width="86" height="30" fill="#ffffff" stroke="#cbd5e1"/><text x="293" y="100" fill="#0f172a">i7-1365U</text>
+    <rect x="336" y="80" width="86" height="30" fill="#ffffff" stroke="#cbd5e1"/><text x="379" y="100" fill="#0f172a">16</text>
+    <rect x="422" y="80" width="86" height="30" fill="#ffffff" stroke="#cbd5e1"/><text x="465" y="100" fill="#0f172a">14</text>
+    <rect x="508" y="80" width="432" height="30" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+    <text x="724" y="100" fill="#94a3b8">（空白）</text>
+
+    <!-- row PJ -->
+    <rect x="20" y="110" width="230" height="30" fill="#ffffff" stroke="#cbd5e1"/><text x="135" y="130" fill="#0f172a">PJ-001 投影機 …</text>
+    <rect x="250" y="110" width="258" height="30" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+    <text x="379" y="130" fill="#94a3b8">（空白）</text>
+    <rect x="508" y="110" width="86" height="30" fill="#ffffff" stroke="#cbd5e1"/><text x="551" y="130" fill="#0f172a">3000</text>
+    <rect x="594" y="110" width="86" height="30" fill="#ffffff" stroke="#cbd5e1"/><text x="637" y="130" fill="#0f172a">1920x1080</text>
+    <rect x="680" y="110" width="260" height="30" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+    <text x="810" y="130" fill="#94a3b8">（空白）</text>
+
+    <!-- row PR -->
+    <rect x="20" y="140" width="230" height="30" fill="#ffffff" stroke="#cbd5e1"/><text x="135" y="160" fill="#0f172a">PR-001 印表機 …</text>
+    <rect x="250" y="140" width="430" height="30" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+    <text x="465" y="160" fill="#94a3b8">（空白）</text>
+    <rect x="680" y="140" width="86" height="30" fill="#ffffff" stroke="#cbd5e1"/><text x="723" y="160" fill="#0f172a">38</text>
+    <rect x="766" y="140" width="86" height="30" fill="#ffffff" stroke="#cbd5e1"/><text x="809" y="160" fill="#0f172a">是</text>
+    <rect x="852" y="140" width="88" height="30" fill="#ffffff" stroke="#cbd5e1"/><text x="896" y="160" fill="#0f172a">A4</text>
+  </g>
+  <text x="20" y="192" font-size="13" fill="#64748b">灰色虛線格＝這台設備用不到的欄位。以後多買平板，還得再往右加欄位，舊設備全部再多一格空白。</text>
+
+  <line x1="480" y1="202" x2="480" y2="232" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- ===== devices table ===== -->
+  <text x="20" y="258" font-size="17" font-weight="700" fill="#0f172a">devices 表：所有設備都有的放固定欄位，各自不同的規格打包進 specs JSONB</text>
+  <g font-size="13">
+    <rect x="20" y="272" width="100" height="30" fill="#e2e8f0" stroke="#94a3b8"/>
+    <text x="70" y="292" text-anchor="middle" font-weight="700" fill="#334155" font-family="Menlo,Consolas,monospace">device_id</text>
+    <rect x="120" y="272" width="110" height="30" fill="#e2e8f0" stroke="#94a3b8"/>
+    <text x="175" y="292" text-anchor="middle" font-weight="700" fill="#334155" font-family="Menlo,Consolas,monospace">device_type</text>
+    <rect x="230" y="272" width="90" height="30" fill="#e2e8f0" stroke="#94a3b8"/>
+    <text x="275" y="292" text-anchor="middle" font-weight="700" fill="#334155" font-family="Menlo,Consolas,monospace">price</text>
+    <rect x="320" y="272" width="110" height="30" fill="#e2e8f0" stroke="#94a3b8"/>
+    <text x="375" y="292" text-anchor="middle" font-weight="700" fill="#334155">…另 3 欄</text>
+    <rect x="430" y="272" width="510" height="30" fill="#ede9fe" stroke="#7c3aed"/>
+    <text x="685" y="292" text-anchor="middle" font-weight="700" fill="#4c1d95" font-family="Menlo,Consolas,monospace">specs JSONB</text>
+
+    <g fill="#0f172a">
+      <rect x="20" y="302" width="410" height="30" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="36" y="322" font-family="Menlo,Consolas,monospace">NB-001</text><text x="142" y="322">筆電</text><text x="242" y="322" font-family="Menlo,Consolas,monospace">48500</text><text x="375" y="322" text-anchor="middle" fill="#94a3b8">…</text>
+      <rect x="430" y="302" width="510" height="30" fill="#faf5ff" stroke="#c4b5fd"/>
+      <text x="446" y="322" font-size="12" font-family="Menlo,Consolas,monospace" fill="#4c1d95">{"cpu": "i7-1365U", "ram_gb": 16, "screen_inch": 14}</text>
+
+      <rect x="20" y="332" width="410" height="30" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="36" y="352" font-family="Menlo,Consolas,monospace">PJ-001</text><text x="142" y="352">投影機</text><text x="242" y="352" font-family="Menlo,Consolas,monospace">21900</text><text x="375" y="352" text-anchor="middle" fill="#94a3b8">…</text>
+      <rect x="430" y="332" width="510" height="30" fill="#faf5ff" stroke="#c4b5fd"/>
+      <text x="446" y="352" font-size="12" font-family="Menlo,Consolas,monospace" fill="#4c1d95">{"lumens": 3000, "resolution": "1920x1080"}</text>
+
+      <rect x="20" y="362" width="410" height="30" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="36" y="382" font-family="Menlo,Consolas,monospace">PR-001</text><text x="142" y="382">印表機</text><text x="242" y="382" font-family="Menlo,Consolas,monospace">12900</text><text x="375" y="382" text-anchor="middle" fill="#94a3b8">…</text>
+      <rect x="430" y="362" width="510" height="30" fill="#faf5ff" stroke="#c4b5fd"/>
+      <text x="446" y="382" font-size="12" font-family="Menlo,Consolas,monospace" fill="#4c1d95">{"ppm": 38, "duplex": true, "paper": "A4"}</text>
+    </g>
+  </g>
+  <text x="20" y="416" font-size="13" fill="#64748b">每台只存自己有的規格，沒有空白格；新增平板只要寫 {"os": …, "storage_gb": …}，不用 ALTER TABLE。雙面列印存成布林值 true，不再是「是」。</text>
+</svg>

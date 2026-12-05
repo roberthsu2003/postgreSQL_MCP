@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="376" viewBox="0 0 960 376" font-family="'PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="958" height="374" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="480" y="32" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">資料庫當守門員：錯的資料在門口就被擋下</text>
+
+  <text x="185" y="62" text-anchor="middle" font-size="14" font-weight="700" fill="#991b1b">「有問題的資料」工作表</text>
+  <text x="505" y="62" text-anchor="middle" font-size="14" font-weight="700" fill="#92400e">負責擋下的約束</text>
+  <text x="812" y="62" text-anchor="middle" font-size="14" font-weight="700" fill="#166534">supplies 表裡永遠成立</text>
+
+  <!-- dashed wall -->
+  <line x1="668" y1="72" x2="668" y2="360" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 5"/>
+  <rect x="684" y="76" width="256" height="280" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+
+  <!-- row 1 -->
+  <g transform="translate(0,76)">
+    <rect x="20" y="0" width="330" height="48" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+    <text x="38" y="30" font-size="14" fill="#7f1d1d">品號 <tspan font-family="Menlo,Consolas,monospace">MAT-P-A470</tspan> 出現兩次</text>
+    <line x1="354" y1="24" x2="394" y2="24" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="400" y="0" width="210" height="48" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="505" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="#78350f" font-family="Menlo,Consolas,monospace">PRIMARY KEY</text>
+    <circle cx="640" cy="24" r="13" fill="#dc2626"/>
+    <text x="640" y="29" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">✗</text>
+    <text x="704" y="30" font-size="14" fill="#14532d">✓ 品號不會重複</text>
+  </g>
+  <!-- row 2 -->
+  <g transform="translate(0,134)">
+    <rect x="20" y="0" width="330" height="48" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+    <text x="38" y="30" font-size="14" fill="#7f1d1d"><tspan font-family="Menlo,Consolas,monospace">STA-GLUE-01</tspan> 沒有填品名</text>
+    <line x1="354" y1="24" x2="394" y2="24" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="400" y="0" width="210" height="48" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="505" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="#78350f" font-family="Menlo,Consolas,monospace">NOT NULL</text>
+    <circle cx="640" cy="24" r="13" fill="#dc2626"/>
+    <text x="640" y="29" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">✗</text>
+    <text x="704" y="30" font-size="14" fill="#14532d">✓ 每一項都有品名</text>
+  </g>
+  <!-- row 3 -->
+  <g transform="translate(0,192)">
+    <rect x="20" y="0" width="330" height="48" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+    <text x="38" y="30" font-size="14" fill="#7f1d1d">現有庫存 <tspan font-family="Menlo,Consolas,monospace">-3</tspan>、單價 <tspan font-family="Menlo,Consolas,monospace">-8</tspan></text>
+    <line x1="354" y1="24" x2="394" y2="24" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="400" y="0" width="210" height="48" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="505" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="#78350f" font-family="Menlo,Consolas,monospace">CHECK (… &gt;= 0)</text>
+    <circle cx="640" cy="24" r="13" fill="#dc2626"/>
+    <text x="640" y="29" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">✗</text>
+    <text x="704" y="30" font-size="14" fill="#14532d">✓ 單價、庫存都不是負數</text>
+  </g>
+  <!-- row 4 -->
+  <g transform="translate(0,250)">
+    <rect x="20" y="0" width="330" height="48" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+    <text x="38" y="30" font-size="14" fill="#7f1d1d">類別寫成「雜項」</text>
+    <line x1="354" y1="24" x2="394" y2="24" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="400" y="0" width="210" height="48" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="505" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#78350f" font-family="Menlo,Consolas,monospace">CHECK (category IN …)</text>
+    <circle cx="640" cy="24" r="13" fill="#dc2626"/>
+    <text x="640" y="29" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">✗</text>
+    <text x="704" y="30" font-size="14" fill="#14532d">✓ 類別只有 4 種</text>
+  </g>
+  <!-- row 5 -->
+  <g transform="translate(0,308)">
+    <rect x="20" y="0" width="330" height="48" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+    <text x="38" y="30" font-size="14" fill="#7f1d1d">單價「約30」、日期 <tspan font-family="Menlo,Consolas,monospace">2024/13/45</tspan></text>
+    <line x1="354" y1="24" x2="394" y2="24" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="400" y="0" width="210" height="48" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="505" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="#78350f">型別 <tspan font-family="Menlo,Consolas,monospace">INT</tspan>、<tspan font-family="Menlo,Consolas,monospace">DATE</tspan></text>
+    <circle cx="640" cy="24" r="13" fill="#dc2626"/>
+    <text x="640" y="29" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">✗</text>
+    <text x="704" y="30" font-size="14" fill="#14532d">✓ 數字是數字、日期合法</text>
+  </g>
+</svg>

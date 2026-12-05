@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="404" viewBox="0 0 960 404" font-family="'PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="958" height="402" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="480" y="32" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">Excel 兩列 ≠ 兩張訂單：ORD00001 是 1 張訂單、2 筆明細</text>
+
+  <!-- Excel rows -->
+  <text x="20" y="62" font-size="14" font-weight="700" fill="#334155">「給AI的樣本」工作表（節錄 2 列）</text>
+  <g font-size="13" text-anchor="middle">
+    <rect x="20" y="72" width="110" height="28" fill="#fde68a" stroke="#94a3b8"/><text x="75" y="91" font-weight="700" fill="#78350f">銷售單號</text>
+    <rect x="130" y="72" width="150" height="28" fill="#fde68a" stroke="#94a3b8"/><text x="205" y="91" font-weight="700" fill="#78350f">日期、時間</text>
+    <rect x="280" y="72" width="100" height="28" fill="#fde68a" stroke="#94a3b8"/><text x="330" y="91" font-weight="700" fill="#78350f">門市</text>
+    <rect x="380" y="72" width="80" height="28" fill="#fde68a" stroke="#94a3b8"/><text x="420" y="91" font-weight="700" fill="#78350f">店員</text>
+    <rect x="460" y="72" width="80" height="28" fill="#fde68a" stroke="#94a3b8"/><text x="500" y="91" font-weight="700" fill="#78350f">會員</text>
+    <rect x="540" y="72" width="80" height="28" fill="#fde68a" stroke="#94a3b8"/><text x="580" y="91" font-weight="700" fill="#78350f">付款</text>
+    <rect x="620" y="72" width="170" height="28" fill="#bfdbfe" stroke="#94a3b8"/><text x="705" y="91" font-weight="700" fill="#1e3a8a">商品名稱</text>
+    <rect x="790" y="72" width="150" height="28" fill="#bfdbfe" stroke="#94a3b8"/><text x="865" y="91" font-weight="700" fill="#1e3a8a">數量 × 單價</text>
+
+    <g fill="#0f172a">
+      <rect x="20" y="100" width="600" height="28" fill="#fffbeb" stroke="#cbd5e1"/>
+      <rect x="620" y="100" width="320" height="28" fill="#eff6ff" stroke="#cbd5e1"/>
+      <text x="75" y="119" font-family="Menlo,Consolas,monospace">ORD00001</text><text x="205" y="119" font-family="Menlo,Consolas,monospace">2024-01-24 19:04</text>
+      <text x="330" y="119">台北信義店</text><text x="420" y="119">張志明</text><text x="500" y="119">劉欣宜</text><text x="580" y="119">信用卡</text>
+      <text x="705" y="119">經典拿鐵</text><text x="865" y="119" font-family="Menlo,Consolas,monospace">1 × 95</text>
+
+      <rect x="20" y="128" width="600" height="28" fill="#fffbeb" stroke="#cbd5e1"/>
+      <rect x="620" y="128" width="320" height="28" fill="#eff6ff" stroke="#cbd5e1"/>
+      <text x="75" y="147" font-family="Menlo,Consolas,monospace">ORD00001</text><text x="205" y="147" font-family="Menlo,Consolas,monospace">2024-01-24 19:04</text>
+      <text x="330" y="147">台北信義店</text><text x="420" y="147">張志明</text><text x="500" y="147">劉欣宜</text><text x="580" y="147">信用卡</text>
+      <text x="705" y="147">靜岡抹茶歐蕾</text><text x="865" y="147" font-family="Menlo,Consolas,monospace">1 × 110</text>
+    </g>
+  </g>
+  <text x="320" y="176" text-anchor="middle" font-size="12" fill="#92400e">黃底：兩列一模一樣 → 屬於「整張訂單」</text>
+  <text x="780" y="176" text-anchor="middle" font-size="12" fill="#1e40af">藍底：每列不同 → 屬於「每一項商品」</text>
+
+  <line x1="320" y1="186" x2="240" y2="216" stroke="#d97706" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="780" y1="186" x2="720" y2="216" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- orders -->
+  <rect x="20" y="220" width="440" height="110" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+  <text x="40" y="246" font-size="15" font-weight="700" fill="#78350f">orders（只留 1 列）</text>
+  <line x1="36" y1="256" x2="444" y2="256" stroke="#fde68a"/>
+  <text x="40" y="282" font-size="13" fill="#0f172a"><tspan font-family="Menlo,Consolas,monospace" font-weight="700">ORD00001</tspan>　2024-01-24 19:04　信用卡　已完成</text>
+  <text x="40" y="308" font-size="13" fill="#475569">門市：台北信義店　店員：張志明　會員：劉欣宜</text>
+
+  <!-- order_items -->
+  <rect x="500" y="220" width="440" height="110" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="520" y="246" font-size="15" font-weight="700" fill="#1e3a8a">order_items（2 列）</text>
+  <text x="920" y="246" text-anchor="end" font-size="13" font-weight="700" fill="#1e3a8a">總額 205</text>
+  <line x1="516" y1="256" x2="924" y2="256" stroke="#bfdbfe"/>
+  <g font-size="13" fill="#0f172a">
+    <text x="520" y="282" font-family="Menlo,Consolas,monospace">ORD00001</text><text x="620" y="282">經典拿鐵</text><text x="800" y="282" font-family="Menlo,Consolas,monospace">1 × 95</text>
+    <text x="520" y="308" font-family="Menlo,Consolas,monospace">ORD00001</text><text x="620" y="308">靜岡抹茶歐蕾</text><text x="800" y="308" font-family="Menlo,Consolas,monospace">1 × 110</text>
+  </g>
+
+  <!-- count -->
+  <text x="20" y="370" font-size="13" fill="#334155">orders JOIN order_items 後，ORD00001 會出現 2 次：</text>
+  <rect x="352" y="350" width="260" height="32" rx="16" fill="#fee2e2" stroke="#dc2626"/>
+  <text x="482" y="371" text-anchor="middle" font-size="13" font-weight="700" fill="#b91c1c" font-family="Menlo,Consolas,monospace">COUNT(o.order_id) = 2 ✗</text>
+  <rect x="628" y="350" width="312" height="32" rx="16" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="784" y="371" text-anchor="middle" font-size="13" font-weight="700" fill="#15803d" font-family="Menlo,Consolas,monospace">COUNT(DISTINCT o.order_id) = 1 ✓</text>
+</svg>

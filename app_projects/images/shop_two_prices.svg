@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="364" viewBox="0 0 960 364" font-family="'PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="958" height="362" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="480" y="32" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">保溫鋼杯調價了：目前售價會變，訂單當時的成交單價不能跟著變</text>
+
+  <!-- price bands -->
+  <rect x="60" y="56" width="460" height="26" rx="6" fill="#fef3c7" stroke="#d97706"/>
+  <text x="290" y="74" text-anchor="middle" font-size="13" font-weight="700" fill="#78350f">保溫鋼杯售價 450</text>
+  <rect x="520" y="56" width="380" height="26" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="710" y="74" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">保溫鋼杯售價 490</text>
+
+  <!-- timeline -->
+  <line x1="60" y1="110" x2="910" y2="110" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <circle cx="140" cy="110" r="7" fill="#d97706"/>
+  <text x="140" y="138" text-anchor="middle" font-size="13" fill="#334155">3/1 訂單 1001 成立</text>
+  <circle cx="520" cy="110" r="7" fill="#2563eb"/>
+  <text x="520" y="138" text-anchor="middle" font-size="13" fill="#334155">3/18 起調價 450 → 490</text>
+  <circle cx="860" cy="110" r="7" fill="#0f172a"/>
+  <text x="860" y="138" text-anchor="middle" font-size="13" fill="#334155">現在</text>
+
+  <line x1="140" y1="146" x2="140" y2="172" stroke="#d97706" stroke-width="2" stroke-dasharray="5 4"/>
+  <line x1="860" y1="146" x2="860" y2="172" stroke="#2563eb" stroke-width="2" stroke-dasharray="5 4"/>
+
+  <!-- order_items -->
+  <rect x="40" y="174" width="420" height="140" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+  <text x="60" y="202" font-size="15" font-weight="700" fill="#78350f">order_items.unit_price（當時賣多少）</text>
+  <line x1="56" y1="212" x2="444" y2="212" stroke="#fde68a"/>
+  <g font-size="13" fill="#0f172a">
+    <text x="60" y="236">訂單 1001｜保溫鋼杯</text><text x="300" y="236" font-family="Menlo,Consolas,monospace">2 × <tspan font-weight="700" fill="#b45309">450</tspan></text>
+    <text x="60" y="260">訂單 1001｜快充行動電源</text><text x="300" y="260" font-family="Menlo,Consolas,monospace">1 × 890</text>
+    <text x="60" y="294" font-weight="700" fill="#166534">訂單總額 1,790 ✓ 成立後就不再改</text>
+  </g>
+
+  <!-- products -->
+  <rect x="500" y="174" width="420" height="140" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="520" y="202" font-size="15" font-weight="700" fill="#1e3a8a">products.price（目前賣多少）</text>
+  <line x1="516" y1="212" x2="904" y2="212" stroke="#bfdbfe"/>
+  <g font-size="13" fill="#0f172a">
+    <text x="520" y="236">保溫鋼杯</text><text x="760" y="236" font-family="Menlo,Consolas,monospace" font-weight="700" fill="#1d4ed8">490</text>
+    <text x="520" y="260">快充行動電源</text><text x="760" y="260" font-family="Menlo,Consolas,monospace">890</text>
+    <text x="520" y="294" font-weight="700" fill="#b91c1c">若拿它算 1001：2×490 + 890 = 1,870 ✗</text>
+  </g>
+
+  <text x="480" y="344" text-anchor="middle" font-size="13" fill="#64748b">「目前售價」和「當時成交價」是兩件不同的事，所以兩邊都要存 —— 這不是重複。</text>
+</svg>

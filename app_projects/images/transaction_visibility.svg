@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="364" viewBox="0 0 960 364" font-family="'PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif">
+  <rect x="1" y="1" width="958" height="362" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="480" y="32" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">交易內的修改，誰看得到？（例：便利貼庫存 15，交易內領用 10）</text>
+
+  <!-- column headers -->
+  <rect x="20" y="54" width="200" height="64" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="120" y="92" text-anchor="middle" font-size="13" fill="#64748b">誰在查詢 ＼ 時機</text>
+
+  <rect x="230" y="54" width="230" height="64" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="345" y="80" text-anchor="middle" font-size="12" fill="#78350f" font-family="Menlo,Consolas,monospace">BEGIN; UPDATE … -10;</text>
+  <text x="345" y="104" text-anchor="middle" font-size="14" font-weight="700" fill="#78350f">① 尚未提交</text>
+
+  <rect x="470" y="54" width="230" height="64" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="585" y="80" text-anchor="middle" font-size="12" fill="#14532d" font-family="Menlo,Consolas,monospace">COMMIT;</text>
+  <text x="585" y="104" text-anchor="middle" font-size="14" font-weight="700" fill="#14532d">② 提交之後</text>
+
+  <rect x="710" y="54" width="230" height="64" rx="10" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+  <text x="825" y="80" text-anchor="middle" font-size="12" fill="#334155" font-family="Menlo,Consolas,monospace">ROLLBACK;</text>
+  <text x="825" y="104" text-anchor="middle" font-size="14" font-weight="700" fill="#334155">② 或者：還原之後</text>
+
+  <!-- row DBeaver -->
+  <rect x="20" y="128" width="200" height="84" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="120" y="164" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a">DBeaver</text>
+  <text x="120" y="188" text-anchor="middle" font-size="12" fill="#475569">下 BEGIN 的同一個編輯器</text>
+
+  <rect x="230" y="128" width="230" height="84" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="345" y="164" text-anchor="middle" font-size="20" font-weight="700" fill="#b45309">5</text>
+  <text x="345" y="190" text-anchor="middle" font-size="12" fill="#475569">看得到自己的修改（沙盒預覽）</text>
+  <rect x="470" y="128" width="230" height="84" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="585" y="164" text-anchor="middle" font-size="20" font-weight="700" fill="#15803d">5</text>
+  <text x="585" y="190" text-anchor="middle" font-size="12" fill="#475569">修改正式生效</text>
+  <rect x="710" y="128" width="230" height="84" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="825" y="164" text-anchor="middle" font-size="20" font-weight="700" fill="#334155">15</text>
+  <text x="825" y="190" text-anchor="middle" font-size="12" fill="#475569">回到修改前</text>
+
+  <!-- row MCP -->
+  <rect x="20" y="222" width="200" height="84" rx="10" fill="#fdf2f8" stroke="#db2777" stroke-width="1.5"/>
+  <text x="120" y="258" text-anchor="middle" font-size="15" font-weight="700" fill="#831843">MCP</text>
+  <text x="120" y="282" text-anchor="middle" font-size="12" fill="#475569">另一個連線</text>
+
+  <rect x="230" y="222" width="230" height="84" rx="10" fill="#fff7ed" stroke="#fb923c" stroke-dasharray="5 4"/>
+  <text x="345" y="258" text-anchor="middle" font-size="20" font-weight="700" fill="#334155">15</text>
+  <text x="345" y="284" text-anchor="middle" font-size="12" fill="#9a3412">看不到尚未提交的修改</text>
+  <rect x="470" y="222" width="230" height="84" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="585" y="258" text-anchor="middle" font-size="20" font-weight="700" fill="#15803d">5</text>
+  <text x="585" y="284" text-anchor="middle" font-size="12" fill="#475569">可以驗證提交後的資料</text>
+  <rect x="710" y="222" width="230" height="84" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="825" y="258" text-anchor="middle" font-size="20" font-weight="700" fill="#334155">15</text>
+  <text x="825" y="284" text-anchor="middle" font-size="12" fill="#475569">可以驗證資料已還原</text>
+
+  <text x="480" y="340" text-anchor="middle" font-size="13" fill="#64748b">沙盒內的結果，要在同一個 DBeaver 編輯器查；MCP 用來核對 COMMIT 或 ROLLBACK 之後的結果。</text>
+</svg>

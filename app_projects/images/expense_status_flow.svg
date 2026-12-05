@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="410" viewBox="0 0 960 410" font-family="'PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="958" height="408" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="480" y="32" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">報銷單的五種狀態：只能照箭頭往前走</text>
+
+  <!-- start -->
+  <text x="145" y="68" text-anchor="middle" font-size="12" fill="#64748b">新增報銷單時 DEFAULT</text>
+  <line x1="145" y1="74" x2="145" y2="94" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- states -->
+  <rect x="70" y="98" width="150" height="56" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="145" y="132" text-anchor="middle" font-size="16" font-weight="700" fill="#78350f">待審核</text>
+  <rect x="320" y="98" width="150" height="56" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="395" y="132" text-anchor="middle" font-size="16" font-weight="700" fill="#1e3a8a">已批准</text>
+  <rect x="570" y="98" width="150" height="56" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="645" y="132" text-anchor="middle" font-size="16" font-weight="700" fill="#4c1d95">待撥款</text>
+  <rect x="800" y="98" width="140" height="56" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/>
+  <rect x="805" y="103" width="130" height="46" rx="9" fill="none" stroke="#16a34a" stroke-width="1"/>
+  <text x="870" y="132" text-anchor="middle" font-size="16" font-weight="700" fill="#14532d">已撥款</text>
+  <rect x="320" y="206" width="150" height="56" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/>
+  <rect x="325" y="211" width="140" height="46" rx="9" fill="none" stroke="#dc2626" stroke-width="1"/>
+  <text x="395" y="240" text-anchor="middle" font-size="16" font-weight="700" fill="#7f1d1d">已駁回</text>
+
+  <!-- transitions -->
+  <line x1="222" y1="126" x2="316" y2="126" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="269" y="116" text-anchor="middle" font-size="12" fill="#334155">主管核准</text>
+  <line x1="472" y1="126" x2="566" y2="126" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="519" y="116" text-anchor="middle" font-size="12" fill="#334155">會計送撥款</text>
+  <line x1="722" y1="126" x2="796" y2="126" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="759" y="116" text-anchor="middle" font-size="12" fill="#334155">出納撥款</text>
+  <path d="M145,156 C145,226 240,234 316,234" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="250" y="218" text-anchor="middle" font-size="12" fill="#334155">主管駁回</text>
+
+  <text x="870" y="174" text-anchor="middle" font-size="12" fill="#64748b">雙框＝終點</text>
+  <text x="395" y="282" text-anchor="middle" font-size="12" fill="#64748b">雙框＝終點</text>
+
+  <rect x="560" y="200" width="380" height="64" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="576" y="226" font-size="12" fill="#475569" font-family="Menlo,Consolas,monospace">CHECK (status IN ('待審核', … '已駁回'))</text>
+  <text x="576" y="250" font-size="12" fill="#64748b">只能是這 5 種；寫成「審核中」會直接被擋下</text>
+
+  <!-- guarded update -->
+  <rect x="20" y="300" width="920" height="94" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="40" y="326" font-size="14" font-weight="700" fill="#14532d">S3 防誤觸：WHERE 一定要加上「目前狀態」</text>
+  <text x="40" y="350" font-size="12" fill="#0f172a" font-family="Menlo,Consolas,monospace">UPDATE claims SET status = '已批准' WHERE claim_id = 'EXP20240313' <tspan font-weight="700" fill="#b45309">AND status = '待審核'</tspan>;</text>
+  <text x="40" y="376" font-size="13" fill="#334155">第 1 次核准：待審核 → 已批准，<tspan font-weight="700">UPDATE 1</tspan>　｜　另一位主管再按駁回：狀態已不是待審核，<tspan font-weight="700">UPDATE 0</tspan>，仍維持已批准 ✓</text>
+</svg>

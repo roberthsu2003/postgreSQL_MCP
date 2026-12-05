@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="300" viewBox="0 0 960 300" font-family="'PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="958" height="298" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="480" y="32" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">沒人報名的 C05 也留下一列：COUNT(*) 和 COUNT(emp_id) 差在哪</text>
+
+  <!-- left: after LEFT JOIN -->
+  <text x="40" y="66" font-size="14" font-weight="700" fill="#334155">courses LEFT JOIN employee_enrollments（節錄）</text>
+  <g font-size="14">
+    <rect x="40" y="78" width="180" height="30" fill="#e2e8f0" stroke="#94a3b8"/>
+    <text x="130" y="98" text-anchor="middle" font-weight="700" fill="#334155" font-family="Menlo,Consolas,monospace">course_id</text>
+    <rect x="220" y="78" width="180" height="30" fill="#e2e8f0" stroke="#94a3b8"/>
+    <text x="310" y="98" text-anchor="middle" font-weight="700" fill="#334155" font-family="Menlo,Consolas,monospace">emp_id</text>
+
+    <rect x="40" y="108" width="180" height="34" fill="#ffffff" stroke="#cbd5e1"/><text x="130" y="130" text-anchor="middle" fill="#0f172a" font-family="Menlo,Consolas,monospace">C04</text>
+    <rect x="220" y="108" width="180" height="34" fill="#ffffff" stroke="#cbd5e1"/><text x="310" y="130" text-anchor="middle" fill="#0f172a" font-family="Menlo,Consolas,monospace">E02</text>
+    <rect x="40" y="142" width="180" height="34" fill="#ffffff" stroke="#cbd5e1"/><text x="130" y="164" text-anchor="middle" fill="#0f172a" font-family="Menlo,Consolas,monospace">C04</text>
+    <rect x="220" y="142" width="180" height="34" fill="#ffffff" stroke="#cbd5e1"/><text x="310" y="164" text-anchor="middle" fill="#0f172a" font-family="Menlo,Consolas,monospace">E06</text>
+    <rect x="40" y="176" width="180" height="34" fill="#fef3c7" stroke="#d97706"/><text x="130" y="198" text-anchor="middle" font-weight="700" fill="#78350f" font-family="Menlo,Consolas,monospace">C05</text>
+    <rect x="220" y="176" width="180" height="34" fill="#fef3c7" stroke="#d97706"/><text x="310" y="198" text-anchor="middle" font-style="italic" fill="#94a3b8" font-family="Menlo,Consolas,monospace">NULL</text>
+  </g>
+  <text x="40" y="232" font-size="12" fill="#92400e">C05 沒人報名，LEFT JOIN 仍保留課程這一列，右邊補 NULL</text>
+
+  <!-- arrow -->
+  <line x1="414" y1="144" x2="490" y2="144" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="452" y="132" text-anchor="middle" font-size="12" fill="#475569" font-family="Menlo,Consolas,monospace">GROUP BY</text>
+
+  <!-- right: counts -->
+  <text x="500" y="66" font-size="14" font-weight="700" fill="#334155">每門課的內部報名人數</text>
+  <g font-size="14" text-anchor="middle">
+    <rect x="500" y="78" width="130" height="30" fill="#e2e8f0" stroke="#94a3b8"/>
+    <text x="565" y="98" font-weight="700" fill="#334155" font-family="Menlo,Consolas,monospace">course_id</text>
+    <rect x="630" y="78" width="150" height="30" fill="#e2e8f0" stroke="#94a3b8"/>
+    <text x="705" y="98" font-weight="700" fill="#334155" font-family="Menlo,Consolas,monospace">COUNT(*)</text>
+    <rect x="780" y="78" width="160" height="30" fill="#e2e8f0" stroke="#94a3b8"/>
+    <text x="860" y="98" font-weight="700" fill="#334155" font-family="Menlo,Consolas,monospace">COUNT(emp_id)</text>
+
+    <rect x="500" y="108" width="130" height="40" fill="#ffffff" stroke="#cbd5e1"/><text x="565" y="133" fill="#0f172a" font-family="Menlo,Consolas,monospace">C04</text>
+    <rect x="630" y="108" width="150" height="40" fill="#ffffff" stroke="#cbd5e1"/><text x="705" y="133" fill="#0f172a" font-family="Menlo,Consolas,monospace">2</text>
+    <rect x="780" y="108" width="160" height="40" fill="#ffffff" stroke="#cbd5e1"/><text x="860" y="133" fill="#0f172a" font-family="Menlo,Consolas,monospace">2</text>
+
+    <rect x="500" y="148" width="130" height="40" fill="#fef3c7" stroke="#d97706"/><text x="565" y="173" font-weight="700" fill="#78350f" font-family="Menlo,Consolas,monospace">C05</text>
+    <rect x="630" y="148" width="150" height="40" fill="#fee2e2" stroke="#dc2626"/><text x="705" y="173" font-weight="700" fill="#b91c1c">1 ✗</text>
+    <rect x="780" y="148" width="160" height="40" fill="#dcfce7" stroke="#16a34a"/><text x="860" y="173" font-weight="700" fill="#15803d">0 ✓</text>
+  </g>
+  <text x="705" y="210" text-anchor="middle" font-size="12" fill="#b91c1c">數「列」，NULL 那列也算</text>
+  <text x="860" y="210" text-anchor="middle" font-size="12" fill="#15803d">只數非 NULL 的值</text>
+
+  <text x="480" y="276" text-anchor="middle" font-size="13" fill="#64748b">要讓沒人報名的課顯示 0：從 courses 出發做 LEFT JOIN，並且 COUNT 右表的欄位，不要用 COUNT(*)。</text>
+</svg>

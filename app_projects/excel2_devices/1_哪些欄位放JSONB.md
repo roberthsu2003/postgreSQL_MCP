@@ -35,6 +35,8 @@
 | **投影機規格** | 亮度(流明)、解析度 | 塞進 **`specs JSONB`**（`lumens`, `resolution`） | 筆電與印表機用不到 |
 | **印表機規格** | 列印速度(頁/分)、雙面列印、紙張 | 塞進 **`specs JSONB`**（`ppm`, `duplex`, `paper`） | 其中 `duplex` 要存布林值 `true`/`false`，不再用「是／否」 |
 
+![Excel 寬表的空白格 vs devices 表的固定欄位加 specs JSONB](../images/devices_jsonb_split.svg)
+
 ---
 
 ## 先用一筆資料想清楚
