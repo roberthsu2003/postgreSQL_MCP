@@ -53,6 +53,8 @@
    * **User**：`postgres.[PROJECT-REF]`（注意：**後面有一串專案代碼**，不是單純的 `postgres`）
    * **Password**：步驟 1.2 設定的密碼
 
+![連線字串每一段的意思與三種環境寫法](../MCP操作資料庫/images/connection_string.svg)
+
 > [!CAUTION]
 > 如果密碼中包含 `@`、`#`、`?`、`&`、`%` 等特殊符號，在 URI 中必須進行 URL 編碼（例如 `#` 需寫為 `%23`）。
 

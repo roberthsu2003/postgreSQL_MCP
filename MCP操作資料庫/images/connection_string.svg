@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="436" viewBox="0 0 960 436" font-family="'PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+<marker id="aa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+<marker id="ap" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+</defs>
+<rect x="1" y="1" width="958" height="434" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+<text x="480.0" y="32" font-size="18" fill="#0f172a" text-anchor="middle" font-weight="700">連線字串拆開看：每一段要填什麼</text>
+<rect x="48" y="64" width="159.6" height="40" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+<text x="127.8" y="91" font-size="18" fill="#334155" text-anchor="middle" font-weight="700" font-family="Menlo,Consolas,monospace" xml:space="preserve">postgresql://</text>
+<line x1="127.8" y1="106" x2="127.8" y2="124" stroke="#64748b" stroke-width="1.5"/>
+<text x="127.8" y="140" font-size="13" fill="#334155" text-anchor="middle" font-weight="700">協定（固定）</text>
+<rect x="211.6" y="64" width="103.6" height="40" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="263.4" y="91" font-size="18" fill="#1e3a8a" text-anchor="middle" font-weight="700" font-family="Menlo,Consolas,monospace" xml:space="preserve">postgres</text>
+<line x1="263.4" y1="106" x2="263.4" y2="152" stroke="#2563eb" stroke-width="1.5"/>
+<text x="263.4" y="168" font-size="13" fill="#1e3a8a" text-anchor="middle" font-weight="700">使用者名稱</text>
+<text x="326.8" y="91" font-size="18" fill="#0f172a" text-anchor="middle" font-weight="700" font-family="Menlo,Consolas,monospace" xml:space="preserve">:</text>
+<rect x="338.4" y="64" width="148.39999999999998" height="40" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+<text x="412.59999999999997" y="91" font-size="18" fill="#7f1d1d" text-anchor="middle" font-weight="700" font-family="Menlo,Consolas,monospace" xml:space="preserve">yourpassword</text>
+<line x1="412.59999999999997" y1="106" x2="412.59999999999997" y2="124" stroke="#dc2626" stroke-width="1.5"/>
+<text x="412.59999999999997" y="140" font-size="13" fill="#7f1d1d" text-anchor="middle" font-weight="700">密碼</text>
+<text x="498.4" y="91" font-size="18" fill="#0f172a" text-anchor="middle" font-weight="700" font-family="Menlo,Consolas,monospace" xml:space="preserve">@</text>
+<rect x="509.99999999999994" y="64" width="159.6" height="40" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="589.8" y="91" font-size="18" fill="#78350f" text-anchor="middle" font-weight="700" font-family="Menlo,Consolas,monospace" xml:space="preserve">192.168.1.150</text>
+<line x1="589.8" y1="106" x2="589.8" y2="152" stroke="#d97706" stroke-width="1.5"/>
+<text x="589.8" y="168" font-size="13" fill="#78350f" text-anchor="middle" font-weight="700">主機：資料庫在哪台電腦</text>
+<text x="681.1999999999999" y="91" font-size="18" fill="#0f172a" text-anchor="middle" font-weight="700" font-family="Menlo,Consolas,monospace" xml:space="preserve">:</text>
+<rect x="692.8" y="64" width="58.8" height="40" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<text x="722.1999999999999" y="91" font-size="18" fill="#14532d" text-anchor="middle" font-weight="700" font-family="Menlo,Consolas,monospace" xml:space="preserve">5432</text>
+<line x1="722.1999999999999" y1="106" x2="722.1999999999999" y2="124" stroke="#16a34a" stroke-width="1.5"/>
+<text x="722.1999999999999" y="140" font-size="13" fill="#14532d" text-anchor="middle" font-weight="700">埠號</text>
+<text x="763.1999999999999" y="91" font-size="18" fill="#0f172a" text-anchor="middle" font-weight="700" font-family="Menlo,Consolas,monospace" xml:space="preserve">/</text>
+<rect x="774.8" y="64" width="103.6" height="40" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+<text x="826.5999999999999" y="91" font-size="18" fill="#4c1d95" text-anchor="middle" font-weight="700" font-family="Menlo,Consolas,monospace" xml:space="preserve">postgres</text>
+<line x1="826.5999999999999" y1="106" x2="826.5999999999999" y2="152" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="826.5999999999999" y="168" font-size="13" fill="#4c1d95" text-anchor="middle" font-weight="700">資料庫名稱</text>
+<text x="40" y="210" font-size="14" fill="#334155" font-weight="700">三種環境的寫法（顏色對照上面每一段）</text>
+<rect x="40" y="224" width="880" height="36" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<text x="56" y="247" font-size="14" fill="#0f172a" font-weight="700">本機 Docker</text>
+<text x="170" y="247" font-size="14" fill="#0f172a" font-family="Menlo,Consolas,monospace" xml:space="preserve"><tspan fill="#475569">postgresql://</tspan><tspan fill="#1d4ed8">postgres</tspan><tspan fill="#0f172a">:</tspan><tspan fill="#b91c1c">密碼</tspan><tspan fill="#0f172a">@</tspan><tspan fill="#b45309">localhost</tspan><tspan fill="#0f172a">:</tspan><tspan fill="#15803d">5432</tspan><tspan fill="#0f172a">/</tspan><tspan fill="#6d28d9">practice</tspan></text>
+<rect x="40" y="268" width="880" height="36" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<text x="56" y="291" font-size="14" fill="#0f172a" font-weight="700">樹莓派</text>
+<text x="170" y="291" font-size="14" fill="#0f172a" font-family="Menlo,Consolas,monospace" xml:space="preserve"><tspan fill="#475569">postgresql://</tspan><tspan fill="#1d4ed8">postgres</tspan><tspan fill="#0f172a">:</tspan><tspan fill="#b91c1c">密碼</tspan><tspan fill="#0f172a">@</tspan><tspan fill="#b45309">192.168.1.150</tspan><tspan fill="#0f172a">:</tspan><tspan fill="#15803d">5432</tspan><tspan fill="#0f172a">/</tspan><tspan fill="#6d28d9">postgres</tspan></text>
+<rect x="40" y="312" width="880" height="36" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<text x="56" y="335" font-size="14" fill="#0f172a" font-weight="700">Supabase</text>
+<text x="170" y="335" font-size="14" fill="#0f172a" font-family="Menlo,Consolas,monospace" xml:space="preserve"><tspan fill="#475569">postgresql://</tspan><tspan fill="#1d4ed8">postgres.[PROJECT-REF]</tspan><tspan fill="#0f172a">:</tspan><tspan fill="#b91c1c">密碼</tspan><tspan fill="#0f172a">@</tspan><tspan fill="#b45309">[POOLER-HOST]</tspan><tspan fill="#0f172a">:</tspan><tspan fill="#15803d">5432</tspan><tspan fill="#0f172a">/</tspan><tspan fill="#6d28d9">postgres</tspan><tspan fill="#475569">?sslmode=require</tspan></text>
+<rect x="40" y="362" width="880" height="60" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+<text x="56" y="386" font-size="13" fill="#78350f">注意：Supabase 的使用者是 postgres.[PROJECT-REF]（後面有一串專案代碼），主機要用 Session pooler 給的位址。</text>
+<text x="56" y="408" font-size="13" fill="#78350f">注意：密碼裡有 @ # ? &amp; % 等符號時要做 URL 編碼，例如 # 要寫成 %23，否則會被當成分隔符號。</text>
+</svg>

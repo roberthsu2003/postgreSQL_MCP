@@ -109,6 +109,8 @@ sequenceDiagram
 
 ## 寫入工具的 6 個設計原則
 
+![借書請求要通過的 6 道關卡](../images/write_tool_guards.svg)
+
 | # | 原則 | 在 library_counter.py 裡的寫法 |
 |:---:|---|---|
 | 1 | **只開放特定操作** | 只有 `borrow_book`、`return_book`，沒有「執行任意 SQL」、沒有刪除 |

@@ -32,6 +32,8 @@ docker run -d \
 ```
 
 ### 參數詳細解說：
+
+![docker run 參數拆解：埠對應、資料卷、虛擬網路](./images/docker_run_anatomy.svg)
 | 參數 | 說明 |
 |---|---|
 | `-d` | 在背景執行（Detached mode），不佔用終端機 |

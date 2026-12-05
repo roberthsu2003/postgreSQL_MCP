@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" font-family="'PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+<marker id="aa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+<marker id="ap" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+</defs>
+<rect x="1" y="1" width="958" height="358" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+<text x="480.0" y="32" font-size="18" fill="#0f172a" text-anchor="middle" font-weight="700">WITH、暫存表、VIEW：活多久、誰能用、資料新不新</text>
+<line x1="200" y1="80" x2="930" y2="80" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="250" y1="72" x2="250" y2="88" stroke="#64748b" stroke-width="2"/>
+<text x="250" y="64" font-size="12" fill="#475569" text-anchor="middle">執行這一句</text>
+<line x1="500" y1="72" x2="500" y2="88" stroke="#64748b" stroke-width="2"/>
+<text x="500" y="64" font-size="12" fill="#475569" text-anchor="middle">同一個連線中</text>
+<line x1="700" y1="72" x2="700" y2="88" stroke="#64748b" stroke-width="2"/>
+<text x="700" y="64" font-size="12" fill="#475569" text-anchor="middle">斷線（關掉 DBeaver）</text>
+<line x1="900" y1="72" x2="900" y2="88" stroke="#64748b" stroke-width="2"/>
+<text x="900" y="64" font-size="12" fill="#475569" text-anchor="middle">下週、別人也要用</text>
+<line x1="700" y1="92" x2="700" y2="300" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="30" y="134" font-size="16" fill="#1e3a8a" font-weight="700" font-family="Menlo,Consolas,monospace" xml:space="preserve">WITH</text>
+<rect x="200" y="108" width="90" height="36" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="212" y="162" font-size="12" fill="#475569">只有這一句查詢能用，句子結束就消失　｜　適合：一次性分析</text>
+<text x="30" y="198" font-size="16" fill="#78350f" font-weight="700">暫存表</text>
+<rect x="200" y="172" width="500" height="36" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="212" y="226" font-size="12" fill="#475569">只有自己；資料是建立當下複製的，之後不會變　｜　適合：資料清洗、匯入過渡</text>
+<text x="30" y="262" font-size="16" fill="#14532d" font-weight="700" font-family="Menlo,Consolas,monospace" xml:space="preserve">VIEW</text>
+<rect x="200" y="236" width="720" height="36" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<text x="908" y="259" font-size="12" fill="#14532d" text-anchor="end" font-weight="700">直到 DROP VIEW</text>
+<text x="212" y="290" font-size="12" fill="#475569">所有有權限的人、AI、App 都能用；每次查都是最新資料　｜　適合：會一直重複用的查詢</text>
+<rect x="20" y="306" width="920" height="40" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+<text x="480" y="332" font-size="14" fill="#14532d" text-anchor="middle" font-weight="700">判斷口訣：這個查詢下週還會用、別人也會用 → 存成 VIEW</text>
+</svg>

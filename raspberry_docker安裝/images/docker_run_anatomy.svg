@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" font-family="'PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+<marker id="aa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+<marker id="ap" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+</defs>
+<rect x="1" y="1" width="958" height="418" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+<text x="480.0" y="32" font-size="18" fill="#0f172a" text-anchor="middle" font-weight="700">docker run 拆開看：埠對應、資料卷、虛擬網路</text>
+<rect x="20" y="56" width="440" height="270" rx="12" fill="#0f172a" stroke="#0f172a" stroke-width="1.5"/>
+<text x="36" y="90" font-size="13" fill="#e2e8f0" font-family="Menlo,Consolas,monospace" xml:space="preserve">docker run -d \</text>
+<text x="36" y="119" font-size="13" fill="#c4b5fd" font-family="Menlo,Consolas,monospace" xml:space="preserve">  --name my-postgres \</text>
+<text x="36" y="148" font-size="13" fill="#86efac" font-family="Menlo,Consolas,monospace" xml:space="preserve">  --network mcp-net \</text>
+<text x="36" y="177" font-size="13" fill="#cbd5e1" font-family="Menlo,Consolas,monospace" xml:space="preserve">  -e POSTGRES_PASSWORD=yourpassword \</text>
+<text x="36" y="206" font-size="13" fill="#fcd34d" font-family="Menlo,Consolas,monospace" xml:space="preserve">  -p 5432:5432 \</text>
+<text x="36" y="235" font-size="13" fill="#93c5fd" font-family="Menlo,Consolas,monospace" xml:space="preserve">  -v postgres_data:/var/lib/postgresql/data \</text>
+<text x="36" y="264" font-size="13" fill="#cbd5e1" font-family="Menlo,Consolas,monospace" xml:space="preserve">  --restart unless-stopped \</text>
+<text x="36" y="293" font-size="13" fill="#e2e8f0" font-family="Menlo,Consolas,monospace" xml:space="preserve">  postgres:17</text>
+<text x="20" y="352" font-size="13" fill="#334155" font-weight="700">顏色對照右圖：</text>
+<text x="20" y="376" font-size="13" fill="#475569">紫＝容器名稱　綠＝虛擬網路　黃＝埠對應　藍＝資料卷</text>
+<text x="20" y="400" font-size="12" fill="#64748b">--restart unless-stopped：樹莓派重開機後自動把容器啟動</text>
+<rect x="480" y="56" width="460" height="350" rx="14" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+<text x="500" y="82" font-size="15" fill="#334155" font-weight="700">樹莓派主機</text>
+<rect x="600" y="96" width="324" height="156" rx="12" fill="#f7fef9" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="614" y="116" font-size="12" fill="#166534" font-weight="700">虛擬網路 mcp-net</text>
+<rect x="640" y="128" width="250" height="108" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+<text x="765" y="156" font-size="15" fill="#4c1d95" text-anchor="middle" font-weight="700">容器 my-postgres</text>
+<text x="765" y="178" font-size="12" fill="#5b21b6" text-anchor="middle">PostgreSQL 17</text>
+<rect x="652" y="194" width="90" height="26" rx="13.0" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+<text x="697.0" y="211.32" font-size="12" fill="#78350f" text-anchor="middle" font-weight="700">容器 :5432</text>
+<text x="870" y="212" font-size="11" fill="#1e40af" text-anchor="end" font-family="Menlo,Consolas,monospace" xml:space="preserve">/var/lib/…/data</text>
+<text x="614" y="270" font-size="12" fill="#166534">同網路的其他容器（如 mcp-server）</text>
+<text x="614" y="288" font-size="12" fill="#166534">用名稱 my-postgres 就能連到它</text>
+<rect x="492" y="194" width="96" height="26" rx="13.0" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+<text x="540.0" y="211.32" font-size="12" fill="#78350f" text-anchor="middle" font-weight="700">主機 :5432</text>
+<line x1="590" y1="207" x2="648" y2="207" stroke="#d97706" stroke-width="2.5" marker-end="url(#aa)"/>
+<text x="540" y="240" font-size="12" fill="#92400e" text-anchor="middle">DBeaver 連</text>
+<text x="540" y="256" font-size="12" fill="#92400e" text-anchor="middle" font-family="Menlo,Consolas,monospace" xml:space="preserve">樹莓派IP:5432</text>
+<text x="540" y="182" font-size="12" fill="#b45309" text-anchor="middle" font-weight="700" font-family="Menlo,Consolas,monospace" xml:space="preserve">-p 主機:容器</text>
+<path d="M715.0,326 L715.0,376 A85.0,10 0 0 0 885.0,376 L885.0,326" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<ellipse cx="800" cy="326" rx="85.0" ry="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="800" y="352" font-size="13" fill="#1e3a8a" text-anchor="middle" font-weight="700" font-family="Menlo,Consolas,monospace" xml:space="preserve">volume postgres_data</text>
+<text x="800" y="372" font-size="12" fill="#1e40af" text-anchor="middle">資料存在容器外面</text>
+<line x1="830" y1="222" x2="810" y2="318" stroke="#2563eb" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ab)"/>
+<text x="500" y="330" font-size="13" fill="#1e3a8a" font-weight="700">容器刪掉重建，</text>
+<text x="500" y="350" font-size="13" fill="#1e3a8a" font-weight="700">只要掛同一個 -v，</text>
+<text x="500" y="370" font-size="13" fill="#1e3a8a" font-weight="700">資料就還在</text>
+</svg>

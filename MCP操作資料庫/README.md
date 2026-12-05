@@ -13,18 +13,7 @@
 
 **MCP（Model Context Protocol）** 是 AI 連接外部工具與資料庫的標準規格：
 
-```mermaid
-flowchart LR
-    U(["你"]) -->|"用中文提問"| AI["Antigravity<br/>（AI 助手）"]
-    AI -->|"呼叫專案工具<br/>execute_sql"| MCP["Postgres MCP<br/>（專案級 MCP Server）"]
-    MCP -->|"SQL"| DB[("PostgreSQL")]
-    DB -->|"查詢結果"| MCP --> AI -->|"整理為表格回答"| U
-
-    classDef ai fill:#fff7ed,stroke:#ea580c,color:#7c2d12
-    classDef mcp fill:#eff6ff,stroke:#2563eb,color:#1e3a8a
-    class AI ai
-    class MCP mcp
-```
+![MCP：AI 透過 MCP Server 提供的工具操作資料庫](./images/mcp_concept.svg)
 
 | 名詞 | 白話說明 |
 |---|---|

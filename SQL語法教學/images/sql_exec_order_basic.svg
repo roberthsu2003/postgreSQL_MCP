@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="340" viewBox="0 0 960 340" font-family="'PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+<marker id="aa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+<marker id="ap" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+</defs>
+<rect x="1" y="1" width="958" height="338" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+<text x="480.0" y="32" font-size="18" fill="#0f172a" text-anchor="middle" font-weight="700">寫的順序 ≠ 執行的順序</text>
+<text x="30" y="92" font-size="14" fill="#334155" font-weight="700">你寫的順序</text>
+<text x="30" y="212" font-size="14" fill="#334155" font-weight="700">資料庫執行</text>
+<rect x="140" y="66" width="140" height="44" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="210" y="94" font-size="15" fill="#78350f" text-anchor="middle" font-weight="700" font-family="Menlo,Consolas,monospace" xml:space="preserve">SELECT</text>
+<rect x="302" y="66" width="140" height="44" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="372" y="94" font-size="15" fill="#1e3a8a" text-anchor="middle" font-weight="700" font-family="Menlo,Consolas,monospace" xml:space="preserve">FROM</text>
+<rect x="464" y="66" width="140" height="44" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<text x="534" y="94" font-size="15" fill="#14532d" text-anchor="middle" font-weight="700" font-family="Menlo,Consolas,monospace" xml:space="preserve">WHERE</text>
+<rect x="626" y="66" width="140" height="44" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+<text x="696" y="94" font-size="15" fill="#4c1d95" text-anchor="middle" font-weight="700" font-family="Menlo,Consolas,monospace" xml:space="preserve">ORDER BY</text>
+<rect x="788" y="66" width="140" height="44" rx="10" fill="#fdf2f8" stroke="#db2777" stroke-width="2"/>
+<text x="858" y="94" font-size="15" fill="#831843" text-anchor="middle" font-weight="700" font-family="Menlo,Consolas,monospace" xml:space="preserve">LIMIT</text>
+<rect x="140" y="186" width="140" height="44" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="210" y="214" font-size="15" fill="#1e3a8a" text-anchor="middle" font-weight="700" font-family="Menlo,Consolas,monospace" xml:space="preserve">1. FROM</text>
+<text x="210" y="248" font-size="12" fill="#475569" text-anchor="middle">先找到資料表</text>
+<rect x="302" y="186" width="140" height="44" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<text x="372" y="214" font-size="15" fill="#14532d" text-anchor="middle" font-weight="700" font-family="Menlo,Consolas,monospace" xml:space="preserve">2. WHERE</text>
+<text x="372" y="248" font-size="12" fill="#475569" text-anchor="middle">篩掉不要的列</text>
+<rect x="464" y="186" width="140" height="44" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="534" y="214" font-size="15" fill="#78350f" text-anchor="middle" font-weight="700" font-family="Menlo,Consolas,monospace" xml:space="preserve">3. SELECT</text>
+<text x="534" y="248" font-size="12" fill="#475569" text-anchor="middle">挑欄位、算 AS 別名</text>
+<rect x="626" y="186" width="140" height="44" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+<text x="696" y="214" font-size="15" fill="#4c1d95" text-anchor="middle" font-weight="700" font-family="Menlo,Consolas,monospace" xml:space="preserve">4. ORDER BY</text>
+<text x="696" y="248" font-size="12" fill="#475569" text-anchor="middle">排序</text>
+<rect x="788" y="186" width="140" height="44" rx="10" fill="#fdf2f8" stroke="#db2777" stroke-width="2"/>
+<text x="858" y="214" font-size="15" fill="#831843" text-anchor="middle" font-weight="700" font-family="Menlo,Consolas,monospace" xml:space="preserve">5. LIMIT</text>
+<text x="858" y="248" font-size="12" fill="#475569" text-anchor="middle">取前幾筆</text>
+<line x1="210" y1="112" x2="534" y2="182" stroke="#d97706" stroke-width="2"/>
+<line x1="372" y1="112" x2="210" y2="182" stroke="#2563eb" stroke-width="2"/>
+<line x1="534" y1="112" x2="372" y2="182" stroke="#16a34a" stroke-width="2"/>
+<line x1="696" y1="112" x2="696" y2="182" stroke="#7c3aed" stroke-width="2"/>
+<line x1="858" y1="112" x2="858" y2="182" stroke="#db2777" stroke-width="2"/>
+<rect x="20" y="264" width="920" height="62" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<text x="36" y="288" font-size="13" fill="#b91c1c" font-family="Menlo,Consolas,monospace" xml:space="preserve">SELECT name, price - cost AS 毛利 FROM products WHERE 毛利 &gt; 50;</text>
+<text x="640" y="288" font-size="13" fill="#b91c1c" font-weight="700">✗ WHERE 執行時還沒有「毛利」</text>
+<text x="36" y="312" font-size="13" fill="#15803d" font-family="Menlo,Consolas,monospace" xml:space="preserve">SELECT name, price - cost AS 毛利 FROM products ORDER BY 毛利 DESC;</text>
+<text x="640" y="312" font-size="13" fill="#15803d" font-weight="700">✓ ORDER BY 在 SELECT 之後，可以用</text>
+</svg>

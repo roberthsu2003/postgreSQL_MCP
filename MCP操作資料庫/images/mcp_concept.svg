@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="380" viewBox="0 0 960 380" font-family="'PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+<marker id="aa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+<marker id="ap" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+</defs>
+<rect x="1" y="1" width="958" height="378" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+<text x="480.0" y="32" font-size="18" fill="#0f172a" text-anchor="middle" font-weight="700">MCP：讓 AI 透過「工具」操作資料庫的標準規格</text>
+<rect x="20" y="70" width="130" height="130" rx="12" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+<text x="85" y="130" font-size="17" fill="#334155" text-anchor="middle" font-weight="700">你</text>
+<text x="85" y="156" font-size="12" fill="#475569" text-anchor="middle">用中文提問</text>
+<rect x="220" y="70" width="190" height="130" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="315" y="112" font-size="16" fill="#78350f" text-anchor="middle" font-weight="700">AI 助手</text>
+<text x="315" y="134" font-size="13" fill="#92400e" text-anchor="middle">Antigravity</text>
+<text x="315" y="172" font-size="12" fill="#b45309" text-anchor="middle" font-weight="700" font-family="Menlo,Consolas,monospace" xml:space="preserve">MCP Client</text>
+<rect x="480" y="60" width="250" height="150" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="605" y="92" font-size="16" fill="#1e3a8a" text-anchor="middle" font-weight="700">Postgres MCP</text>
+<text x="605" y="112" font-size="12" fill="#1e40af" text-anchor="middle">MCP Server：提供工具</text>
+<rect x="500" y="128" width="210" height="28" rx="14.0" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="605.0" y="146.32" font-size="12" fill="#1e3a8a" text-anchor="middle">list_objects： 列出資料表</text>
+<rect x="500" y="164" width="210" height="28" rx="14.0" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="605.0" y="182.32" font-size="12" fill="#1e3a8a" text-anchor="middle">execute_sql： 執行 SQL</text>
+<path d="M785.0,86 L785.0,184 A75.0,10 0 0 0 935.0,184 L935.0,86" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+<ellipse cx="860" cy="86" rx="75.0" ry="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+<text x="860" y="140" font-size="15" fill="#4c1d95" text-anchor="middle" font-weight="700">PostgreSQL</text>
+<text x="860" y="162" font-size="12" fill="#5b21b6" text-anchor="middle">資料庫</text>
+<line x1="152" y1="112" x2="216" y2="112" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
+<line x1="218" y1="158" x2="154" y2="158" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="185.0" y="104" font-size="11" fill="#475569" text-anchor="middle">提問</text>
+<text x="185.0" y="176" font-size="11" fill="#475569" text-anchor="middle">表格回答</text>
+<line x1="412" y1="112" x2="476" y2="112" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
+<line x1="478" y1="158" x2="414" y2="158" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="445.0" y="104" font-size="11" fill="#475569" text-anchor="middle">呼叫工具</text>
+<text x="445.0" y="176" font-size="11" fill="#475569" text-anchor="middle">結果</text>
+<line x1="732" y1="112" x2="781" y2="112" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
+<line x1="783" y1="158" x2="734" y2="158" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="757.5" y="104" font-size="11" fill="#475569" text-anchor="middle">SQL</text>
+<text x="757.5" y="176" font-size="11" fill="#475569" text-anchor="middle">資料</text>
+<rect x="20" y="230" width="920" height="132" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<text x="40" y="258" font-size="15" fill="#0f172a" font-weight="700">白話比喻：MCP Server 像銀行櫃台</text>
+<text x="40" y="286" font-size="13" fill="#334155">• AI 不能自己走進金庫（資料庫），只能到櫃台，請櫃台用它「開放的業務」（工具）幫忙辦事。</text>
+<text x="40" y="312" font-size="13" fill="#334155">• 櫃台開放哪些工具，AI 就只能做哪些事；設定 --access-mode=restricted 時，櫃台只辦「查詢」，不能改資料。</text>
+<text x="40" y="338" font-size="13" fill="#334155">• 換一個 AI（Claude、Antigravity…）也能用同一個櫃台 —— 這就是「標準規格」的好處。</text>
+</svg>

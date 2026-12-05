@@ -13,6 +13,8 @@
 6. [映像檔與資料卷管理 (Images & Volumes)](#6-映像檔與資料卷管理-images--volumes)
 7. [Docker Compose 多容器管理 (重點核心)](#7-docker-compose-多容器管理-重點核心)
 
+![容器的生命週期與資料卷](./images/container_lifecycle.svg)
+
 ---
 
 ## 1. 容器建立與執行 (Run)

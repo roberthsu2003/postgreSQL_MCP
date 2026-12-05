@@ -36,6 +36,8 @@
 
 ## 3. 設定連線至您的 PostgreSQL
 
+![連線字串每一段的意思與三種環境寫法](./images/connection_string.svg)
+
 請開啟專案中的 [`.agents/mcp_config.json`](../.agents/mcp_config.json)，依據您的資料庫來源填入對應的 `DATABASE_URI`：
 
 ### 情境 A：連線至樹莓派（Raspberry Pi Docker）

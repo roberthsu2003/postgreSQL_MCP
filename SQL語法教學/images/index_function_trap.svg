@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="380" viewBox="0 0 960 380" font-family="'PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+<marker id="aa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+<marker id="ap" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+</defs>
+<rect x="1" y="1" width="958" height="378" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+<text x="480.0" y="32" font-size="18" fill="#0f172a" text-anchor="middle" font-weight="700">欄位被函式包起來，索引就用不上</text>
+<rect x="20" y="52" width="450" height="314" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<text x="40" y="80" font-size="15" fill="#14532d" font-weight="700">✓ 直接比較欄位</text>
+<text x="40" y="104" font-size="12" fill="#166534" font-family="Menlo,Consolas,monospace" xml:space="preserve">WHERE order_date &gt;= '2024-06-01'</text>
+<text x="40" y="122" font-size="12" fill="#166534" font-family="Menlo,Consolas,monospace" xml:space="preserve">  AND order_date &lt; '2024-07-01'</text>
+<text x="60" y="150" font-size="12" fill="#334155" font-weight="700">索引：order_date 已經排好序</text>
+<rect x="60" y="160" width="160" height="26" rx="0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="140" y="178" font-size="12" fill="#64748b" text-anchor="middle" font-family="Menlo,Consolas,monospace" xml:space="preserve">2024-05-30</text>
+<rect x="60" y="186" width="160" height="26" rx="0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="140" y="204" font-size="12" fill="#64748b" text-anchor="middle" font-family="Menlo,Consolas,monospace" xml:space="preserve">2024-05-31</text>
+<rect x="60" y="212" width="160" height="26" rx="0" fill="#bbf7d0" stroke="#cbd5e1" stroke-width="1"/>
+<text x="140" y="230" font-size="12" fill="#14532d" text-anchor="middle" font-weight="700" font-family="Menlo,Consolas,monospace" xml:space="preserve">2024-06-01</text>
+<rect x="60" y="238" width="160" height="26" rx="0" fill="#bbf7d0" stroke="#cbd5e1" stroke-width="1"/>
+<text x="140" y="256" font-size="12" fill="#14532d" text-anchor="middle" font-weight="700" font-family="Menlo,Consolas,monospace" xml:space="preserve">2024-06-15</text>
+<rect x="60" y="264" width="160" height="26" rx="0" fill="#bbf7d0" stroke="#cbd5e1" stroke-width="1"/>
+<text x="140" y="282" font-size="12" fill="#14532d" text-anchor="middle" font-weight="700" font-family="Menlo,Consolas,monospace" xml:space="preserve">2024-06-30</text>
+<rect x="60" y="290" width="160" height="26" rx="0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="140" y="308" font-size="12" fill="#64748b" text-anchor="middle" font-family="Menlo,Consolas,monospace" xml:space="preserve">2024-07-01</text>
+<rect x="60" y="316" width="160" height="26" rx="0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="140" y="334" font-size="12" fill="#64748b" text-anchor="middle" font-family="Menlo,Consolas,monospace" xml:space="preserve">2024-07-02</text>
+<path d="M226,214 L240,214 L240,290 L226,290" fill="none" stroke="#16a34a" stroke-width="2"/>
+<text x="252" y="248" font-size="13" fill="#15803d" font-weight="700">直接跳到這一段</text>
+<text x="252" y="268" font-size="12" fill="#166534">不用看其他資料</text>
+<rect x="250" y="310" width="200" height="30" rx="15.0" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+<text x="350.0" y="329.68" font-size="13" fill="#14532d" text-anchor="middle" font-weight="700" font-family="Menlo,Consolas,monospace" xml:space="preserve">Bitmap Index Scan ✓</text>
+<rect x="490" y="52" width="450" height="314" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+<text x="510" y="80" font-size="15" fill="#7f1d1d" font-weight="700">✗ 欄位被函式包起來</text>
+<text x="510" y="104" font-size="12" fill="#991b1b" font-family="Menlo,Consolas,monospace" xml:space="preserve">WHERE TO_CHAR(order_date,'YYYY-MM-DD')</text>
+<text x="510" y="122" font-size="12" fill="#991b1b" font-family="Menlo,Consolas,monospace" xml:space="preserve">      = '2024-06-15'</text>
+<text x="510" y="150" font-size="12" fill="#334155" font-weight="700">索引裡存的是日期，不是轉換後的文字 →</text>
+<text x="510" y="168" font-size="12" fill="#334155" font-weight="700">只好每一列都先轉換，再一列一列比</text>
+<rect x="510" y="182" width="110" height="24" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="565" y="199" font-size="11" fill="#475569" text-anchor="middle" font-family="Menlo,Consolas,monospace" xml:space="preserve">2024-03-02</text>
+<line x1="624" y1="194" x2="650" y2="194" stroke="#dc2626" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="656" y="199" font-size="11" fill="#991b1b" font-family="Menlo,Consolas,monospace" xml:space="preserve">TO_CHAR(…) → 比較</text>
+<rect x="510" y="210" width="110" height="24" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="565" y="227" font-size="11" fill="#475569" text-anchor="middle" font-family="Menlo,Consolas,monospace" xml:space="preserve">2024-11-20</text>
+<line x1="624" y1="222" x2="650" y2="222" stroke="#dc2626" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="656" y="227" font-size="11" fill="#991b1b" font-family="Menlo,Consolas,monospace" xml:space="preserve">TO_CHAR(…) → 比較</text>
+<rect x="510" y="238" width="110" height="24" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="565" y="255" font-size="11" fill="#475569" text-anchor="middle" font-family="Menlo,Consolas,monospace" xml:space="preserve">2024-06-15</text>
+<line x1="624" y1="250" x2="650" y2="250" stroke="#dc2626" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="656" y="255" font-size="11" fill="#991b1b" font-family="Menlo,Consolas,monospace" xml:space="preserve">TO_CHAR(…) → 比較</text>
+<rect x="510" y="266" width="110" height="24" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="565" y="283" font-size="11" fill="#475569" text-anchor="middle" font-family="Menlo,Consolas,monospace" xml:space="preserve">2024-01-08</text>
+<line x1="624" y1="278" x2="650" y2="278" stroke="#dc2626" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="656" y="283" font-size="11" fill="#991b1b" font-family="Menlo,Consolas,monospace" xml:space="preserve">TO_CHAR(…) → 比較</text>
+<text x="510" y="312" font-size="12" fill="#991b1b">… 5 萬筆訂單，每一筆都要算一次</text>
+<rect x="720" y="310" width="200" height="30" rx="15.0" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="820.0" y="329.68" font-size="13" fill="#7f1d1d" text-anchor="middle" font-weight="700" font-family="Menlo,Consolas,monospace" xml:space="preserve">Seq Scan ✗</text>
+</svg>

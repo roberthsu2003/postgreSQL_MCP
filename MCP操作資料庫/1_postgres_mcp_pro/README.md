@@ -42,6 +42,8 @@ uvx --with "mcp<2" postgres-mcp --help
 
 ## 3. 連線字串(DATABASE_URI)
 
+![連線字串每一段的意思與三種環境寫法](../images/connection_string.svg)
+
 格式:
 
 ```
